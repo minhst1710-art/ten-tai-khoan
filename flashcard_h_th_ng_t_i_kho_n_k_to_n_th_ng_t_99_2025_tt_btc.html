@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcard Kế Toán Doanh Nghiệp - Thông Tư 99/2025/TT-BTC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        /* Hiệu ứng lật thẻ 3D mượt mà */
+        .perspective-container {
+            perspective: 1400px;
+        }
+        .card-3d-inner {
+            position: relative;
+            width: 100%;
+            min-height: 390px;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+        @media (min-width: 640px) {
+            .card-3d-inner {
+                min-height: 430px;
+            }
+        }
+        .card-3d-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .card-face {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+        }
+        .card-face-back {
+            transform: rotateY(180deg);
+        }
+        /* Thanh cuộn tinh gọn */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 9999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- HEADER & THANH CHUYỂN ĐỔI 4 PHÂN HỆ -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <!-- Logo & Tiêu đề -->
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+                        <div id="brandLogoBox" class="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-200 shrink-0 transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h1 class="font-extrabold text-base sm:text-lg text-slate-900 tracking-tight">Flashcard Kế Toán Doanh Nghiệp</h1>
+                                <span class="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Hiệu lực 01/01/2026</span>
+                            </div>
+                            <p class="text-xs text-slate-500 font-medium">Chuẩn Thông tư số 99/2025/TT-BTC • Phụ lục II & Phụ lục IV</p>
+                        </div>
+                    </div>
+
+                    <!-- Tiến độ trên mobile -->
+                    <div id="mobileProgressBadge" class="lg:hidden text-xs font-bold px-2.5 py-1 rounded-xl bg-slate-100 text-slate-700">
+                        0/71
+                    </div>
+                </div>
+
+                <!-- Thanh 4 Tab độc lập -->
+                <nav class="grid grid-cols-2 sm:flex items-center p-1 bg-slate-100 rounded-2xl border border-slate-200/80 gap-1" aria-label="Phân hệ học tập">
+                    <button id="navTab1" onclick="switchTab(1)" class="px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 bg-white text-indigo-700 shadow-sm">
+                        <span class="w-4 h-4 rounded-full bg-indigo-100 text-indigo-700 text-[10px] font-black flex items-center justify-center">1</span>
+                        <span>Phần 1: TK Cấp 1 (71)</span>
+                    </button>
+                    <button id="navTab2" onclick="switchTab(2)" class="px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
+                        <span class="w-4 h-4 rounded-full bg-slate-200 text-slate-700 text-[10px] font-black flex items-center justify-center">2</span>
+                        <span>Phần 2: TK Cấp 2 (101)</span>
+                    </button>
+                    <button id="navTab3" onclick="switchTab(3)" class="px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
+                        <span class="w-4 h-4 rounded-full bg-slate-200 text-slate-700 text-[10px] font-black flex items-center justify-center">3</span>
+                        <span>Phần 3: BCTC (Mã → Tên)</span>
+                    </button>
+                    <button id="navTab4" onclick="switchTab(4)" class="px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
+                        <span class="w-4 h-4 rounded-full bg-slate-200 text-slate-700 text-[10px] font-black flex items-center justify-center">4</span>
+                        <span>Phần 4: BCTC (Tên → Mã)</span>
+                    </button>
+                </nav>
+
+                <!-- Thống kê tiến độ tổng quan của Tab đang mở -->
+                <div class="hidden lg:flex items-center gap-3 shrink-0">
+                    <div id="desktopProgressText" class="text-xs font-semibold text-slate-600 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+                        Đã thuộc: <strong class="text-indigo-600">0 / 71</strong> (0%)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+        <!-- THANH BỘ LỌC & CHỌN BỘ THẺ CỦA PHÂN HỆ HIỆN TẠI -->
+        <section class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span id="sectionBadge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200">PHÂN HỆ 1</span>
+                        <h2 id="sectionTitle" class="text-lg sm:text-xl font-extrabold text-slate-900">Hệ Thống 71 Tài Khoản Cấp 1 (Phụ Lục II - TT 99/2025/TT-BTC)</h2>
+                    </div>
+                    <p id="sectionSubtitle" class="text-xs sm:text-sm text-slate-500 mt-1">Học thuộc thuần số hiệu và tên gọi của 71 tài khoản cấp 1 trước khi chuyển sang chi tiết cấp 2.</p>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="resetCurrentTabProgress()" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-rose-600 bg-slate-100 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 transition-colors flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>
+                        <span>Đặt lại tiến độ phần này</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hàng 1: Bộ tổng hợp & Các nhóm loại chính -->
+            <div class="space-y-2">
+                <p id="primaryFilterLabel" class="text-xs font-bold uppercase tracking-wider text-slate-400">Chọn bộ thẻ theo phân loại:</p>
+                <div id="primaryDeckButtons" class="flex flex-wrap gap-2">
+                    <!-- Render bằng JS -->
+                </div>
+            </div>
+
+            <!-- Hàng 2: Bộ lọc chi tiết (23 TK Mẹ ở Tab 2, hoặc 16 Nhóm La Mã ở Tab 3 & Tab 4) -->
+            <div id="secondaryFilterWrapper" class="hidden pt-3 border-t border-slate-100 space-y-2">
+                <p id="secondaryFilterLabel" class="text-xs font-bold uppercase tracking-wider text-slate-400">Lọc nhanh theo nhóm chi tiết:</p>
+                <div id="secondaryDeckButtons" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto custom-scroll pr-1">
+                    <!-- Render bằng JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- KHU VỰC HỌC FLASHCARD CHÍNH -->
+        <section id="studyArea" class="max-w-3xl mx-auto space-y-4">
+            <!-- Thanh điều khiển & Tiến độ bộ thẻ đang học -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span id="activeDeckName" class="font-extrabold text-sm sm:text-base text-slate-900">Bộ Tổng Hợp (71 TK)</span>
+                        <span id="reviewOnlyPill" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300">Đang ôn thẻ chưa thuộc</span>
+                    </div>
+
+                    <div class="flex items-center gap-1.5">
+                        <!-- Nút Bật/Tắt gợi ý (Hiển thị ở Tab 2, 3, 4) -->
+                        <button id="toggleHintBtn" onclick="toggleHintMode()" class="hidden px-3 py-1.5 rounded-xl text-xs font-bold bg-teal-50 text-teal-700 border border-teal-200 hover:bg-teal-100 transition-colors flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                            <span id="toggleHintBtnText">Gợi ý TK mẹ: Bật</span>
+                        </button>
+
+                        <!-- Nút Xáo trộn -->
+                        <button onclick="shuffleDeck()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 transition-colors flex items-center gap-1" title="Xáo trộn ngẫu nhiên thứ tự thẻ">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12c0-1.232-.046-2.453-.138-3.662a4.006 4.006 0 00-3.7-3.7 48.678 48.678 0 00-7.324 0 4.006 4.006 0 00-3.7 3.7c-.017.22-.032.441-.046.662M19.5 12l3-3m-3 3l-3-3m-12 3c0 1.232.046 2.453.138 3.662a4.006 4.006 0 003.7 3.7 48.656 48.656 0 007.324 0 4.006 4.006 0 003.7-3.7c.017-.22.032-.441.046-.662M4.5 12l3 3m-3-3l-3 3" /></svg>
+                            <span class="hidden sm:inline">Xáo trộn</span>
+                        </button>
+
+                        <!-- Nút Học lại từ đầu -->
+                        <button onclick="restartDeck()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 transition-colors flex items-center gap-1" title="Học lại từ thẻ đầu tiên">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3" /></svg>
+                            <span class="hidden sm:inline">Từ đầu</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Thanh tiến độ thẻ -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-xs font-semibold">
+                        <span class="text-slate-500">Thẻ <strong id="cardIndexDisplay" class="text-slate-900">1</strong> / <span id="cardTotalDisplay">71</span></span>
+                        <div class="flex items-center gap-3">
+                            <span class="text-emerald-600">✓ Đã thuộc: <strong id="deckMasteredDisplay">0</strong></span>
+                            <span class="text-amber-600">↻ Chưa thuộc: <strong id="deckReviewDisplay">0</strong></span>
+                        </div>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="deckProgressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 1%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KHUNG THẺ 3D FLASHCARD -->
+            <div class="perspective-container w-full">
+                <div id="flashcardBox" onclick="flipCard()" class="card-3d-inner cursor-pointer select-none">
+                    
+                    <!-- MẶT TRƯỚC -->
+                    <div id="cardFrontFace" class="card-face bg-white rounded-3xl border-2 border-slate-200/90 shadow-xl shadow-slate-200/50 p-6 sm:p-10 flex flex-col justify-between">
+                        <!-- Hàng nhãn trên cùng -->
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span id="frontLevelBadge" class="px-2.5 py-1 rounded-full text-[11px] font-black bg-indigo-600 text-white uppercase tracking-wide">CẤP 1</span>
+                                <span id="frontCategoryBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">Loại tài khoản Tài sản</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span id="frontNewBadge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-700 border border-rose-200">Điểm mới TT99</span>
+                                <span id="frontNegativeBadge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800 border border-amber-300">Ghi số âm (*)</span>
+                                <span id="frontStatusBadge" class="text-xs font-bold text-slate-400">Chưa đánh giá</span>
+                            </div>
+                        </div>
+
+                        <!-- Nội dung trung tâm mặt trước -->
+                        <div class="my-auto py-6 text-center space-y-3">
+                            <p id="frontCaption" class="text-xs sm:text-sm font-bold uppercase tracking-widest text-slate-400">Số hiệu tài khoản cấp 1</p>
+                            <div id="frontMainText" class="text-5xl sm:text-7xl font-black text-slate-900 tracking-tight leading-tight">
+                                TK 111
+                            </div>
+                            <div class="pt-1 flex justify-center">
+                                <div id="frontHintPill" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 max-w-full">
+                                    Tài khoản cấp 1 (Không mở TK cấp 2)
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Gợi ý lật thẻ -->
+                        <div class="text-center text-xs text-slate-400 font-medium flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.042 21.672L13.684 16.6m0 0l-2.51 2.225.569-9.47 5.227 7.917-3.286-.672zM12 2.25V4.5m5.834.166l-1.591 1.591M20.25 10.5H18M7.757 14.743l-1.59 1.59M6 10.5H3.75m4.007-4.243l-1.59-1.59" /></svg>
+                            <span>Nhấn vào thẻ hoặc bấm <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-600 font-sans">Space</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-600 font-sans">Enter</kbd> để lật xem đáp án</span>
+                        </div>
+                    </div>
+
+                    <!-- MẶT SAU -->
+                    <div id="cardBackFace" class="card-face card-face-back bg-gradient-to-b from-white to-indigo-50/40 rounded-3xl border-2 border-indigo-200 shadow-xl shadow-indigo-100/50 p-6 sm:p-8 flex flex-col justify-between">
+                        <!-- Hàng nhãn trên cùng mặt sau -->
+                        <div class="flex items-center justify-between gap-2 border-b border-slate-200/70 pb-3">
+                            <div class="flex items-center gap-2">
+                                <span id="backCodePill" class="px-3 py-1 rounded-xl text-sm font-black bg-indigo-600 text-white">TK 111</span>
+                                <span id="backLevelLabel" class="text-xs font-extrabold text-slate-400 uppercase">CẤP 1</span>
+                            </div>
+                            <span id="backCategoryLabel" class="text-xs font-bold text-slate-500 truncate max-w-[60%]">Loại tài khoản Tài sản</span>
+                        </div>
+
+                        <!-- Nội dung trung tâm mặt sau -->
+                        <div class="my-auto py-4 flex flex-col items-center text-center space-y-3 overflow-y-auto custom-scroll max-h-[270px]">
+                            <p id="backCaption" class="text-xs font-bold uppercase tracking-wider text-indigo-600">Tên tài khoản cấp 1 chuẩn Thông tư 99/2025/TT-BTC</p>
+                            <h3 id="backMainTitle" class="text-2xl sm:text-3xl font-black text-slate-900 leading-snug">
+                                Tiền mặt
+                            </h3>
+
+                            <!-- Hộp thông tin liên kết (TK Mẹ ở Tab 2, hoặc TK kế toán / Công thức ở Tab 3 & 4) -->
+                            <div id="backRelationBox" class="hidden w-full max-w-xl px-4 py-2.5 rounded-2xl bg-teal-50 border border-teal-200 text-left">
+                                <span id="backRelationLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700 block">Thuộc Tài khoản Cấp 1 (TK Mẹ):</span>
+                                <p id="backRelationValue" class="text-xs sm:text-sm font-bold text-teal-950 mt-0.5"></p>
+                            </div>
+
+                            <!-- Ghi chú Thông tư 99 -->
+                            <div id="backNoteBox" class="hidden w-full max-w-xl px-4 py-2.5 rounded-2xl bg-amber-50 border border-amber-200 text-left text-xs text-amber-900 leading-relaxed">
+                            </div>
+
+                            <!-- Danh sách tài khoản cấp 3, cấp 4 trực thuộc (chỉ hiện ở Tab 2 khi TK cấp 2 có mở cấp con) -->
+                            <div id="backSubLevelsBox" class="hidden w-full max-w-xl bg-white rounded-2xl border border-slate-200 p-3.5 text-left shadow-inner">
+                                <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">Chi tiết tài khoản cấp 3 / cấp 4 trực thuộc:</p>
+                                <ul id="backSubLevelsList" class="space-y-1.5 text-xs sm:text-sm"></ul>
+                            </div>
+                        </div>
+
+                        <!-- Chân mặt sau -->
+                        <div class="text-center text-xs text-slate-400 font-medium border-t border-slate-200/70 pt-2.5">
+                            <span>Nhấn vào thẻ để quay lại mặt trước • Dùng phím <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded text-slate-600">1</kbd> Đã thuộc, <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded text-slate-600">2</kbd> Chưa thuộc</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- CÁC NÚT ĐÁNH GIÁ & ĐIỀU HƯỚNG THẺ -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+                <button id="prevBtn" onclick="prevCard()" class="sm:col-span-2 py-3.5 px-4 rounded-2xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-sm flex items-center justify-center gap-1 shadow-sm transition-all disabled:opacity-40 disabled:pointer-events-none">
+                    <span>← Trước</span>
+                </button>
+
+                <div class="sm:col-span-8 grid grid-cols-2 gap-2.5">
+                    <button onclick="rateCard('mastered')" class="py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center justify-center gap-1.5 shadow-md shadow-emerald-200 transition-all active:scale-[0.98]">
+                        <span>✓ Đã thuộc (1)</span>
+                    </button>
+                    <button onclick="rateCard('review')" class="py-3.5 px-4 rounded-2xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 text-amber-900 font-extrabold text-sm flex items-center justify-center gap-1.5 transition-all active:scale-[0.98]">
+                        <span>↻ Chưa thuộc - Học lại (2)</span>
+                    </button>
+                </div>
+
+                <button id="nextBtn" onclick="nextCard()" class="sm:col-span-2 py-3.5 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm flex items-center justify-center gap-1 shadow-sm transition-all">
+                    <span id="nextBtnText">Tiếp →</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- MÀN HÌNH TỔNG KẾT KHI HỌC HẾT BỘ THẺ HIỆN TẠI -->
+        <section id="summaryArea" class="hidden max-w-3xl mx-auto bg-white rounded-3xl border-2 border-indigo-200 p-6 sm:p-10 shadow-xl text-center space-y-6">
+            <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-3xl font-black">
+                ✓
+            </div>
+
+            <div class="space-y-1.5">
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-50 text-indigo-700">Hoàn thành bộ thẻ</span>
+                <h2 id="summaryDeckTitle" class="text-2xl sm:text-3xl font-black text-slate-900">Bộ Tổng Hợp (71 TK)</h2>
+                <p class="text-sm text-slate-500">Bạn đã duyệt qua toàn bộ thẻ trong bộ này. Hãy chọn bước ôn tập tiếp theo bên dưới.</p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-lg mx-auto">
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <p class="text-xs font-semibold text-slate-500">Tổng số thẻ</p>
+                    <p id="sumTotal" class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">71</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                    <p class="text-xs font-semibold text-emerald-700">Đã thuộc</p>
+                    <p id="sumMastered" class="text-2xl sm:text-3xl font-black text-emerald-600 mt-1">0</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                    <p class="text-xs font-semibold text-amber-700">Chưa thuộc</p>
+                    <p id="sumUnmastered" class="text-2xl sm:text-3xl font-black text-amber-600 mt-1">0</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <button id="btnRetryUnmastered" onclick="startUnmasteredOnly()" class="px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm shadow-md shadow-amber-200 transition-all">
+                    ↻ Ôn tập lại các thẻ chưa thuộc (<span id="btnRetryCount">0</span>)
+                </button>
+                <button onclick="restartDeck()" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-md shadow-indigo-200 transition-all">
+                    Học lại toàn bộ bộ thẻ này
+                </button>
+                <button id="btnNextSection" onclick="goToNextTab()" class="px-5 py-3 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm shadow-md shadow-teal-200 transition-all">
+                    Chuyển sang Phần 2 →
+                </button>
+            </div>
+        </section>
+
+        <!-- BẢNG TRA CỨU & TÌM KIẾM NHANH NGAY BÊN DƯỚI KHU VỰC HỌC -->
+        <section class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                <div>
+                    <h3 id="directoryTitle" class="text-base sm:text-lg font-extrabold text-slate-900">Bảng Tra Cứu Nhanh — Phần 1: 71 Tài Khoản Cấp 1</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Tìm kiếm theo mã số, tên gọi hoặc bấm trực tiếp vào bất kỳ dòng nào để mở thẻ Flashcard đó.</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="relative flex-1 sm:w-64">
+                        <input 
+                            type="text" 
+                            id="directorySearchInput" 
+                            oninput="renderDirectoryTable()" 
+                            placeholder="Tìm mã số hoặc tên..." 
+                            class="w-full pl-3.5 pr-8 py-2 text-xs sm:text-sm bg-slate-100 border border-slate-200 focus:bg-white focus:border-indigo-500 rounded-xl outline-none transition-all"
+                        >
+                        <button id="clearSearchBtn" onclick="clearDirectorySearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 font-bold text-xs">✕</button>
+                    </div>
+
+                    <div class="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200 text-xs font-bold">
+                        <button id="dirFilterAll" onclick="setDirectoryStatusFilter('all')" class="px-2.5 py-1 rounded-lg bg-white text-slate-900 shadow-sm">Tất cả</button>
+                        <button id="dirFilterUnmastered" onclick="setDirectoryStatusFilter('unmastered')" class="px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900">Chưa thuộc</button>
+                        <button id="dirFilterMastered" onclick="setDirectoryStatusFilter('mastered')" class="px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900">Đã thuộc</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto max-h-[440px] overflow-y-auto custom-scroll rounded-2xl border border-slate-200">
+                <table class="w-full text-left border-collapse">
+                    <thead id="directoryTableHead" class="bg-slate-50 sticky top-0 z-10 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                        <!-- Render bằng JS -->
+                    </thead>
+                    <tbody id="directoryTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                        <!-- Render bằng JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 py-5 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p>Căn cứ: <strong>Thông tư số 99/2025/TT-BTC ngày 27/10/2025</strong> của Bộ Tài chính (Thay thế TT 200/2014/TT-BTC từ 01/01/2026).</p>
+            <p>4 phân hệ độc lập: <strong>71 TK Cấp 1</strong> • <strong>101 TK Cấp 2</strong> • <strong>113 Chỉ tiêu BCTC (2 chiều)</strong>.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================================================
+        // 1. DỮ LIỆU ĐẦY ĐỦ 71 TÀI KHOẢN CẤP 1 & CÁC CẤP CON (PHỤ LỤC II - TT 99/2025)
+        // ============================================================================
+        const ACCOUNTS_L1 = [
+            // --- 1. LOẠI TÀI KHOẢN TÀI SẢN (33 TK) ---
+            { code: "111", name: "Tiền mặt", category: "tai_san", categoryName: "Loại tài khoản Tài sản", subs: [] },
+            { code: "112", name: "Tiền gửi không kỳ hạn", category: "tai_san", categoryName: "Loại tài khoản Tài sản", isNew: true, note: "Điểm mới TT 99/2025/TT-BTC: Đổi tên từ 'Tiền gửi ngân hàng' thành 'Tiền gửi không kỳ hạn' (tiền gửi có kỳ hạn hạch toán vào TK 1281).", subs: [] },
+            { code: "113", name: "Tiền đang chuyển", category: "tai_san", categoryName: "Loại tài khoản Tài sản", subs: [] },
+            { code: "121", name: "Chứng khoán kinh doanh", category: "tai_san", categoryName: "Loại tài khoản Tài sản", subs: [] },
+            { code: "128", name: "Đầu tư nắm giữ đến ngày đáo hạn", category: "tai_san", categoryName: "Loại tài khoản Tài sản", subs: [
+                { level: 2, code: "1281", name: "Tiền gửi có kỳ hạn" },
+                { level: 2, code: "1282", name: "Trái phiếu" },
+                { level: 2, code: "1283", name: "Cho vay" },
+                { level: 2, code: "1288", name: "Các khoản đầu tư khác nắm giữ đến ngày đáo hạn" }
+            ]},
+            { code: "131", name: "Phải thu của khách hàng", category: "tai_san", categoryName: "Loại tài khoản Tài sản", subs: [] },
+            { code: "133", name: "Thuế GTGT được khấu trừ", category: "tai_san", categoryName: "Loại tài khoản Tài sản", subs: [
+                { level: 2, code: "1331", name: "Thuế GTGT được khấu trừ của hàng hóa, dịch vụ" },
+                { level: 2, code: "1332", name: "Thuế GTGT được khấu trừ của TSCĐ" }
+            ]},
+            { code: "136", name: "Phải thu nội bộ", category: "tai_san", categoryName: "Loại tài khoản Tài sản", subs: [
+                { level: 2, code: "1361", name: "Vốn kinh doanh ở đơn vị trực thuộc" },
+                { level: 2, code: "1362", name: "Phải thu nội bộ về chênh lệch tỷ giá" },
+                { level: 2, code: "1363", name: "Phải thu nội bộ về chi phí đi vay đủ điều kiện được vốn hoá" },
+                { level: 2, code: "1368", name: "Phải thu nội bộ khác" }
+            ]},
+            { code: "138", name: "Phải thu khác", category: "tai_san", categoryName: "Loại tài khoản Tài sản", subs: [
+                { level: 2, code: "1381", name: "Tài sản thiếu chờ xử lý" },
+                { level: 2, code: "1383", name: "Thuế TTĐB của hàng nhập khẩu" },
+                { level: 2, code: "1388", name: "Phải thu khác" }
+            ]},
+            { code: "141", name: "Tạm ứng", category: "tai_san", categoryName: "Loại tài khoản Tài sản", subs: [] },
+            { code: "151", name: "Hàng mua đang đi đường", category: "tai_san", categoryName: "Loại tài khoản Tài sản", subs: [] },
+            { code: "152", name: "Nguyên liệu, vật liệu", category: "tai_san", categoryName: "Loại tài khoản Tài sản", subs: [] },
+            { code: "153", name: "Công cụ, dụng cụ", category: "tai_san", categoryName: "Loại tài khoản Tài sản", subs: [] },
+            { code: "154", name: "Chi phí sản xuất, kinh doanh dở dang", category: "tai_san", categoryName: "Loại tài khoản Tài sản", subs: [] },
+            { code: "155", name: "Sản phẩm", category: "tai_san", categoryName: "Loại tài khoản Tài sản", isNew: true, note: "Điểm mới TT 99/2025/TT-BTC: Đổi tên ngắn gọn từ 'Thành phẩm' thành 'Sản phẩm'.", subs: [] },
+            { code: "156", name: "Hàng hóa", category: "tai_san", categoryName: "Loại tài khoản Tài sản", subs: [] },
+            { code: "157", name: "Hàng gửi đi bán", category: "tai_san", categoryName: "Loại tài khoản Tài sản", subs: [] },
+            { code: "158", name: "Nguyên liệu, vật tư tại kho bảo thuế", category: "tai_san", categoryName: "Loại tài khoản Tài sản", isNew: true, note: "Điểm mới TT 99/2025/TT-BTC: Cập nhật tên gọi từ 'Hàng hóa kho bảo thuế' thành 'Nguyên liệu, vật tư tại kho bảo thuế'.", subs: [] },
+            { code: "171", name: "Giao dịch mua, bán lại trái phiếu chính phủ", category: "tai_san", categoryName: "Loại tài khoản Tài sản", subs: [] },
+            { code: "211", name: "Tài sản cố định hữu hình", category: "tai_san", categoryName: "Loại tài khoản Tài sản", subs: [] },
+            { code: "212", name: "Tài sản cố định thuê tài chính", category: "tai_san", categoryName: "Loại tài khoản Tài sản", subs: [] },
+            { code: "213", name: "Tài sản cố định vô hình", category: "tai_san", categoryName: "Loại tài khoản Tài sản", subs: [] },
+            { code: "214", name: "Hao mòn tài sản cố định", category: "tai_san", categoryName: "Loại tài khoản Tài sản", subs: [
+                { level: 2, code: "2141", name: "Hao mòn TSCĐ hữu hình" },
+                { level: 2, code: "2142", name: "Hao mòn TSCĐ thuê tài chính" },
+                { level: 2, code: "2143", name: "Hao mòn TSCĐ vô hình" },
+                { level: 2, code: "2147", name: "Hao mòn BĐSĐT" }
+            ]},
+            { code: "215", name: "Tài sản sinh học", category: "tai_san", categoryName: "Loại tài khoản Tài sản", isNew: true, note: "Điểm mới nổi bật của TT 99/2025/TT-BTC: Bổ sung mới hoàn toàn TK 215 để phản ánh súc vật nuôi và cây trồng (tách khỏi TK 211 và HTK).", subs: [
+                { level: 2, code: "2151", name: "Súc vật nuôi cho sản phẩm định kỳ", isNew: true, note: "TK cấp 2 mới trong TT 99/2025/TT-BTC (mở chi tiết cấp 3 & cấp 4)." },
+                { level: 3, code: "21511", name: "Súc vật nuôi cho sản phẩm định kỳ chưa đạt đến giai đoạn trưởng thành" },
+                { level: 3, code: "21512", name: "Súc vật nuôi cho sản phẩm định kỳ đạt đến giai đoạn trưởng thành" },
+                { level: 4, code: "215121", name: "Nguyên giá" },
+                { level: 4, code: "215122", name: "Giá trị khấu hao lũy kế" },
+                { level: 2, code: "2152", name: "Súc vật nuôi lấy sản phẩm một lần", isNew: true, note: "TK cấp 2 mới trong TT 99/2025/TT-BTC." },
+                { level: 2, code: "2153", name: "Cây trồng theo mùa vụ hoặc lấy sản phẩm một lần", isNew: true, note: "TK cấp 2 mới trong TT 99/2025/TT-BTC." }
+            ]},
+            { code: "217", name: "Bất động sản đầu tư", category: "tai_san", categoryName: "Loại tài khoản Tài sản", subs: [] },
+            { code: "221", name: "Đầu tư vào công ty con", category: "tai_san", categoryName: "Loại tài khoản Tài sản", subs: [] },
+            { code: "222", name: "Đầu tư vào công ty liên doanh, liên kết", category: "tai_san", categoryName: "Loại tài khoản Tài sản", subs: [] },
+            { code: "228", name: "Đầu tư khác", category: "tai_san", categoryName: "Loại tài khoản Tài sản", subs: [
+                { level: 2, code: "2281", name: "Đầu tư góp vốn vào đơn vị khác" },
+                { level: 2, code: "2288", name: "Đầu tư khác" }
+            ]},
+            { code: "229", name: "Dự phòng tổn thất tài sản", category: "tai_san", categoryName: "Loại tài khoản Tài sản", subs: [
+                { level: 2, code: "2291", name: "Dự phòng giảm giá chứng khoán kinh doanh" },
+                { level: 2, code: "2292", name: "Dự phòng tổn thất đầu tư vào đơn vị khác" },
+                { level: 2, code: "2293", name: "Dự phòng phải thu khó đòi" },
+                { level: 2, code: "2294", name: "Dự phòng giảm giá hàng tồn kho" },
+                { level: 2, code: "2295", name: "Dự phòng tổn thất tài sản sinh học", isNew: true, note: "TK cấp 2 mới bổ sung theo TT 99/2025/TT-BTC đồng bộ với TK 215." }
+            ]},
+            { code: "241", name: "Xây dựng cơ bản dở dang", category: "tai_san", categoryName: "Loại tài khoản Tài sản", subs: [
+                { level: 2, code: "2411", name: "Mua sắm TSCĐ" },
+                { level: 2, code: "2412", name: "Xây dựng cơ bản" },
+                { level: 2, code: "2413", name: "Sửa chữa, bảo dưỡng định kỳ TSCĐ", isNew: true, note: "Đổi tên từ 'Sửa chữa lớn TSCĐ' thành 'Sửa chữa, bảo dưỡng định kỳ TSCĐ'." },
+                { level: 2, code: "2414", name: "Nâng cấp, cải tạo TSCĐ", isNew: true, note: "TK cấp 2 mới tách riêng khỏi TK 2413 theo TT 99/2025/TT-BTC." }
+            ]},
+            { code: "242", name: "Chi phí chờ phân bổ", category: "tai_san", categoryName: "Loại tài khoản Tài sản", isNew: true, note: "Điểm mới TT 99/2025/TT-BTC: Đổi tên từ 'Chi phí trả trước' thành 'Chi phí chờ phân bổ'.", subs: [] },
+            { code: "243", name: "Tài sản thuế thu nhập hoãn lại", category: "tai_san", categoryName: "Loại tài khoản Tài sản", subs: [] },
+            { code: "244", name: "Ký quỹ, ký cược", category: "tai_san", categoryName: "Loại tài khoản Tài sản", isNew: true, note: "Điểm mới TT 99/2025/TT-BTC: Đổi tên từ 'Cầm cố, thế chấp, ký quỹ, ký cược' thành 'Ký quỹ, ký cược'.", subs: [] },
+
+            // --- 2. LOẠI TÀI KHOẢN NỢ PHẢI TRẢ (16 TK) ---
+            { code: "331", name: "Phải trả cho người bán", category: "no_phai_tra", categoryName: "Loại tài khoản Nợ phải trả", subs: [] },
+            { code: "332", name: "Phải trả cổ tức, lợi nhuận", category: "no_phai_tra", categoryName: "Loại tài khoản Nợ phải trả", isNew: true, note: "Điểm mới TT 99/2025/TT-BTC: Tách riêng thành TK cấp 1 độc lập (trước đây theo dõi trên TK 3388).", subs: [] },
+            { code: "333", name: "Thuế và các khoản phải nộp Nhà nước", category: "no_phai_tra", categoryName: "Loại tài khoản Nợ phải trả", subs: [
+                { level: 2, code: "3331", name: "Thuế giá trị gia tăng phải nộp" },
+                { level: 3, code: "33311", name: "Thuế GTGT đầu ra" },
+                { level: 3, code: "33312", name: "Thuế GTGT hàng nhập khẩu" },
+                { level: 2, code: "3332", name: "Thuế tiêu thụ đặc biệt" },
+                { level: 2, code: "3333", name: "Thuế xuất, nhập khẩu" },
+                { level: 2, code: "3334", name: "Thuế thu nhập doanh nghiệp" },
+                { level: 2, code: "3335", name: "Thuế thu nhập cá nhân" },
+                { level: 2, code: "3336", name: "Thuế tài nguyên" },
+                { level: 2, code: "3337", name: "Thuế nhà đất, tiền thuê đất" },
+                { level: 2, code: "3338", name: "Thuế bảo vệ môi trường và các loại thuế khác" },
+                { level: 3, code: "33381", name: "Thuế bảo vệ môi trường" },
+                { level: 3, code: "33382", name: "Các loại thuế khác" },
+                { level: 2, code: "3339", name: "Phí, lệ phí và các khoản phải nộp khác" }
+            ]},
+            { code: "334", name: "Phải trả người lao động", category: "no_phai_tra", categoryName: "Loại tài khoản Nợ phải trả", subs: [] },
+            { code: "335", name: "Chi phí phải trả", category: "no_phai_tra", categoryName: "Loại tài khoản Nợ phải trả", subs: [] },
+            { code: "336", name: "Phải trả nội bộ", category: "no_phai_tra", categoryName: "Loại tài khoản Nợ phải trả", subs: [
+                { level: 2, code: "3361", name: "Phải trả nội bộ về vốn kinh doanh" },
+                { level: 2, code: "3362", name: "Phải trả nội bộ về chênh lệch tỷ giá" },
+                { level: 2, code: "3363", name: "Phải trả nội bộ về chi phí đi vay đủ điều kiện được vốn hóa" },
+                { level: 2, code: "3368", name: "Phải trả nội bộ khác" }
+            ]},
+            { code: "337", name: "Thanh toán theo tiến độ hợp đồng xây dựng", category: "no_phai_tra", categoryName: "Loại tài khoản Nợ phải trả", subs: [] },
+            { code: "338", name: "Phải trả, phải nộp khác", category: "no_phai_tra", categoryName: "Loại tài khoản Nợ phải trả", subs: [
+                { level: 2, code: "3381", name: "Tài sản thừa chờ giải quyết" },
+                { level: 2, code: "3382", name: "Kinh phí công đoàn" },
+                { level: 2, code: "3383", name: "Bảo hiểm xã hội" },
+                { level: 2, code: "3384", name: "Bảo hiểm y tế" },
+                { level: 2, code: "3386", name: "Bảo hiểm thất nghiệp" },
+                { level: 2, code: "3387", name: "Doanh thu chờ phân bổ", isNew: true, note: "Đổi tên từ 'Doanh thu chưa thực hiện' thành 'Doanh thu chờ phân bổ' theo TT 99/2025/TT-BTC." },
+                { level: 2, code: "3388", name: "Phải trả, phải nộp khác" }
+            ]},
+            { code: "341", name: "Vay và nợ thuê tài chính", category: "no_phai_tra", categoryName: "Loại tài khoản Nợ phải trả", subs: [
+                { level: 2, code: "3411", name: "Các khoản đi vay" },
+                { level: 2, code: "3412", name: "Nợ thuê tài chính" }
+            ]},
+            { code: "343", name: "Trái phiếu phát hành", category: "no_phai_tra", categoryName: "Loại tài khoản Nợ phải trả", subs: [
+                { level: 2, code: "3431", name: "Trái phiếu thường" },
+                { level: 2, code: "3432", name: "Trái phiếu chuyển đổi" }
+            ]},
+            { code: "344", name: "Nhận ký quỹ, ký cược", category: "no_phai_tra", categoryName: "Loại tài khoản Nợ phải trả", subs: [] },
+            { code: "347", name: "Thuế thu nhập hoãn lại phải trả", category: "no_phai_tra", categoryName: "Loại tài khoản Nợ phải trả", subs: [] },
+            { code: "352", name: "Dự phòng phải trả", category: "no_phai_tra", categoryName: "Loại tài khoản Nợ phải trả", subs: [
+                { level: 2, code: "3521", name: "Dự phòng bảo hành sản phẩm, hàng hóa" },
+                { level: 2, code: "3522", name: "Dự phòng bảo hành công trình xây dựng" },
+                { level: 2, code: "3523", name: "Dự phòng tái cơ cấu doanh nghiệp" },
+                { level: 2, code: "3525", name: "Dự phòng phải trả khác", isNew: true, note: "Số hiệu quy định tại Phụ lục II TT 99/2025/TT-BTC là 3525." }
+            ]},
+            { code: "353", name: "Quỹ khen thưởng, phúc lợi", category: "no_phai_tra", categoryName: "Loại tài khoản Nợ phải trả", subs: [
+                { level: 2, code: "3531", name: "Quỹ khen thưởng" },
+                { level: 2, code: "3532", name: "Quỹ phúc lợi" },
+                { level: 2, code: "3533", name: "Quỹ phúc lợi đã hình thành TSCĐ" },
+                { level: 2, code: "3534", name: "Quỹ thưởng ban quản lý điều hành công ty" }
+            ]},
+            { code: "356", name: "Quỹ phát triển khoa học và công nghệ", category: "no_phai_tra", categoryName: "Loại tài khoản Nợ phải trả", subs: [
+                { level: 2, code: "3561", name: "Quỹ phát triển khoa học và công nghệ" },
+                { level: 2, code: "3562", name: "Quỹ phát triển khoa học và công nghệ đã hình thành tài sản" }
+            ]},
+            { code: "357", name: "Quỹ bình ổn giá", category: "no_phai_tra", categoryName: "Loại tài khoản Nợ phải trả", subs: [] },
+
+            // --- 3. LOẠI TÀI KHOẢN VỐN CHỦ SỞ HỮU (7 TK) ---
+            { code: "411", name: "Vốn đầu tư của chủ sở hữu", category: "von_chu_so_huu", categoryName: "Loại tài khoản Vốn chủ sở hữu", subs: [
+                { level: 2, code: "4111", name: "Vốn góp của chủ sở hữu" },
+                { level: 3, code: "41111", name: "Cổ phiếu phổ thông có quyền biểu quyết" },
+                { level: 3, code: "41112", name: "Cổ phiếu ưu đãi" },
+                { level: 2, code: "4112", name: "Thặng dư vốn", isNew: true, note: "Đổi tên từ 'Thặng dư vốn cổ phần' thành 'Thặng dư vốn' theo TT 99/2025/TT-BTC." },
+                { level: 2, code: "4113", name: "Quyền chọn chuyển đổi trái phiếu" },
+                { level: 2, code: "4118", name: "Vốn khác" }
+            ]},
+            { code: "412", name: "Chênh lệch đánh giá lại tài sản", category: "von_chu_so_huu", categoryName: "Loại tài khoản Vốn chủ sở hữu", subs: [] },
+            { code: "413", name: "Chênh lệch tỷ giá hối đoái", category: "von_chu_so_huu", categoryName: "Loại tài khoản Vốn chủ sở hữu", subs: [] },
+            { code: "414", name: "Quỹ đầu tư phát triển", category: "von_chu_so_huu", categoryName: "Loại tài khoản Vốn chủ sở hữu", subs: [] },
+            { code: "418", name: "Các quỹ khác thuộc vốn chủ sở hữu", category: "von_chu_so_huu", categoryName: "Loại tài khoản Vốn chủ sở hữu", subs: [] },
+            { code: "419", name: "Cổ phiếu mua lại của chính mình", category: "von_chu_so_huu", categoryName: "Loại tài khoản Vốn chủ sở hữu", isNew: true, note: "Điểm mới TT 99/2025/TT-BTC: Đổi tên từ 'Cổ phiếu quỹ' thành 'Cổ phiếu mua lại của chính mình'.", subs: [] },
+            { code: "421", name: "Lợi nhuận sau thuế chưa phân phối", category: "von_chu_so_huu", categoryName: "Loại tài khoản Vốn chủ sở hữu", subs: [
+                { level: 2, code: "4211", name: "Lợi nhuận sau thuế chưa phân phối lũy kế đến cuối năm trước" },
+                { level: 2, code: "4212", name: "Lợi nhuận sau thuế chưa phân phối năm nay" }
+            ]},
+
+            // --- 4. LOẠI TÀI KHOẢN DOANH THU (3 TK) ---
+            { code: "511", name: "Doanh thu bán hàng và cung cấp dịch vụ", category: "doanh_thu", categoryName: "Loại tài khoản Doanh thu", subs: [] },
+            { code: "515", name: "Doanh thu hoạt động tài chính", category: "doanh_thu", categoryName: "Loại tài khoản Doanh thu", subs: [] },
+            { code: "521", name: "Các khoản giảm trừ doanh thu", category: "doanh_thu", categoryName: "Loại tài khoản Doanh thu", subs: [] },
+
+            // --- 5. LOẠI TÀI KHOẢN CHI PHÍ SẢN XUẤT, KINH DOANH (8 TK) ---
+            { code: "621", name: "Chi phí nguyên liệu, vật liệu trực tiếp", category: "chi_phi_sxkd", categoryName: "Loại tài khoản Chi phí SXKD", subs: [] },
+            { code: "622", name: "Chi phí nhân công trực tiếp", category: "chi_phi_sxkd", categoryName: "Loại tài khoản Chi phí SXKD", subs: [] },
+            { code: "623", name: "Chi phí sử dụng máy thi công", category: "chi_phi_sxkd", categoryName: "Loại tài khoản Chi phí SXKD", subs: [
+                { level: 2, code: "6231", name: "Chi phí nhân công" },
+                { level: 2, code: "6232", name: "Chi phí vật liệu" },
+                { level: 2, code: "6233", name: "Chi phí dụng cụ sản xuất" },
+                { level: 2, code: "6234", name: "Chi phí khấu hao máy thi công" },
+                { level: 2, code: "6237", name: "Chi phí dịch vụ mua ngoài" },
+                { level: 2, code: "6238", name: "Chi phí bằng tiền khác" }
+            ]},
+            { code: "627", name: "Chi phí sản xuất chung", category: "chi_phi_sxkd", categoryName: "Loại tài khoản Chi phí SXKD", subs: [
+                { level: 2, code: "6271", name: "Chi phí nhân viên phân xưởng" },
+                { level: 2, code: "6272", name: "Chi phí vật liệu" },
+                { level: 2, code: "6273", name: "Chi phí dụng cụ sản xuất" },
+                { level: 2, code: "6274", name: "Chi phí khấu hao TSCĐ" },
+                { level: 2, code: "6275", name: "Thuế, phí, lệ phí" },
+                { level: 2, code: "6277", name: "Chi phí dịch vụ mua ngoài" },
+                { level: 2, code: "6278", name: "Chi phí bằng tiền khác" }
+            ]},
+            { code: "632", name: "Giá vốn hàng bán", category: "chi_phi_sxkd", categoryName: "Loại tài khoản Chi phí SXKD", subs: [] },
+            { code: "635", name: "Chi phí tài chính", category: "chi_phi_sxkd", categoryName: "Loại tài khoản Chi phí SXKD", subs: [] },
+            { code: "641", name: "Chi phí bán hàng", category: "chi_phi_sxkd", categoryName: "Loại tài khoản Chi phí SXKD", subs: [
+                { level: 2, code: "6411", name: "Chi phí nhân viên" },
+                { level: 2, code: "6412", name: "Chi phí vật liệu, bao bì" },
+                { level: 2, code: "6413", name: "Chi phí dụng cụ, đồ dùng" },
+                { level: 2, code: "6414", name: "Chi phí khấu hao TSCĐ" },
+                { level: 2, code: "6415", name: "Thuế, phí, lệ phí" },
+                { level: 2, code: "6417", name: "Chi phí dịch vụ mua ngoài" },
+                { level: 2, code: "6418", name: "Chi phí bằng tiền khác" }
+            ]},
+            { code: "642", name: "Chi phí quản lý doanh nghiệp", category: "chi_phi_sxkd", categoryName: "Loại tài khoản Chi phí SXKD", subs: [
+                { level: 2, code: "6421", name: "Chi phí nhân viên quản lý" },
+                { level: 2, code: "6422", name: "Chi phí vật liệu quản lý" },
+                { level: 2, code: "6423", name: "Chi phí đồ dùng văn phòng" },
+                { level: 2, code: "6424", name: "Chi phí khấu hao TSCĐ" },
+                { level: 2, code: "6425", name: "Thuế, phí và lệ phí" },
+                { level: 2, code: "6426", name: "Chi phí dự phòng" },
+                { level: 2, code: "6427", name: "Chi phí dịch vụ mua ngoài" },
+                { level: 2, code: "6428", name: "Chi phí bằng tiền khác" }
+            ]},
+
+            // --- 6. LOẠI TÀI KHOẢN THU NHẬP KHÁC (1 TK) ---
+            { code: "711", name: "Thu nhập khác", category: "thu_nhap_khac", categoryName: "Loại tài khoản Thu nhập khác", subs: [] },
+
+            // --- 7. LOẠI TÀI KHOẢN CHI PHÍ KHÁC (2 TK) ---
+            { code: "811", name: "Chi phí khác", category: "chi_phi_khac", categoryName: "Loại tài khoản Chi phí khác", subs: [] },
+            { code: "821", name: "Chi phí thuế thu nhập doanh nghiệp", category: "chi_phi_khac", categoryName: "Loại tài khoản Chi phí khác", subs: [
+                { level: 2, code: "8211", name: "Chi phí thuế TNDN hiện hành", note: "Mở chi tiết cấp 3: 82111 (Thuế TNDN hiện hành theo Luật thuế TNDN) và 82112 (Thuế TNDN bổ sung theo quy định về thuế tối thiểu toàn cầu)." },
+                { level: 3, code: "82111", name: "Chi phí thuế thu nhập doanh nghiệp hiện hành theo quy định của Luật thuế thu nhập doanh nghiệp" },
+                { level: 3, code: "82112", name: "Chi phí thuế thu nhập doanh nghiệp bổ sung theo quy định về thuế tối thiểu toàn cầu" },
+                { level: 2, code: "8212", name: "Chi phí thuế TNDN hoãn lại" }
+            ]},
+
+            // --- 8. TÀI KHOẢN XÁC ĐỊNH KẾT QUẢ KINH DOANH (1 TK) ---
+            { code: "911", name: "Xác định kết quả kinh doanh", category: "xac_dinh_kqkd", categoryName: "Tài khoản Xác định kết quả kinh doanh", subs: [] }
+        ];
+
+        // ============================================================================
+        // 2. TRÍCH XUẤT 101 TÀI KHOẢN CẤP 2 TỪ 23 TÀI KHOẢN MẸ
+        // ============================================================================
+        const ACCOUNTS_L2 = [];
+        ACCOUNTS_L1.forEach(parent => {
+            const level2Children = parent.subs.filter(s => s.level === 2);
+            level2Children.forEach(sub => {
+                const deeperChildren = parent.subs.filter(s => s.level > 2 && s.code.startsWith(sub.code));
+                ACCOUNTS_L2.push({
+                    code: sub.code,
+                    name: sub.name,
+                    parentCode: parent.code,
+                    parentName: parent.name,
+                    category: parent.category,
+                    categoryName: parent.categoryName,
+                    isNew: Boolean(sub.isNew),
+                    note: sub.note || "",
+                    childSubs: deeperChildren
+                });
+            });
+        });
+
+        // ============================================================================
+        // 3. DỮ LIỆU ĐẦY ĐỦ 113 CHỈ TIÊU BÁO CÁO TÌNH HÌNH TÀI CHÍNH (MẪU B 01 - DN)
+        // PHỤ LỤC IV - THÔNG TƯ 99/2025/TT-BTC (TỪ MÃ SỐ 100 ĐẾN MÃ SỐ 440)
+        // ============================================================================
+        const BCTC_ITEMS = [
+            // --- PHẦN A: TÀI SẢN NGẮN HẠN (32 CHỈ TIÊU) ---
+            { code: "100", name: "TÀI SẢN NGẮN HẠN", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_tong", groupName: "Tổng hợp Tài sản ngắn hạn", accounts: "Mã 100 = 110 + 120 + 130 + 140 + 150 + 160", note: "Chỉ tiêu tổng hợp toàn bộ tài sản ngắn hạn trên Báo cáo tình hình tài chính." },
+            { code: "110", name: "Tiền và các khoản tương đương tiền", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_I", groupName: "I. Tiền và tương đương tiền", accounts: "Mã 110 = 111 + 112", note: "Phản ánh toàn bộ tiền và các khoản tương đương tiền hiện có tại thời điểm báo cáo." },
+            { code: "111", name: "Tiền", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_I", groupName: "I. Tiền và tương đương tiền", accounts: "Dư Nợ TK 111, TK 112, TK 113", note: "Bao gồm tiền mặt, tiền gửi không kỳ hạn (TK 112) và tiền đang chuyển." },
+            { code: "112", name: "Các khoản tương đương tiền", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_I", groupName: "I. Tiền và tương đương tiền", accounts: "Dư Nợ chi tiết TK 1281, TK 1288 (kỳ hạn thu hồi ≤ 3 tháng)", note: "Các khoản đầu tư ngắn hạn có kỳ hạn thu hồi không quá 3 tháng kể từ ngày đầu tư." },
+
+            { code: "120", name: "Đầu tư tài chính ngắn hạn", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_II", groupName: "II. Đầu tư tài chính ngắn hạn", accounts: "Mã 120 = 121 + 122 + 123 + 124 + 125 + 126", note: "TT 99 bổ sung thêm mã 124 (Dự phòng ĐT nắm giữ đến ngày đáo hạn), 125 & 126 (Đầu tư ngắn hạn khác)." },
+            { code: "121", name: "Chứng khoán kinh doanh", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_II", groupName: "II. Đầu tư tài chính ngắn hạn", accounts: "Dư Nợ TK 121", note: "Giá trị ghi sổ của các loại chứng khoán nắm giữ vì mục đích kinh doanh." },
+            { code: "122", name: "Dự phòng giảm giá chứng khoán kinh doanh (*)", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_II", groupName: "II. Đầu tư tài chính ngắn hạn", accounts: "Dư Có TK 2291 (Ghi số âm trong ngoặc đơn)", isNegative: true, note: "Ghi bằng số âm dưới hình thức ghi trong ngoặc đơn (...)." },
+            { code: "123", name: "Đầu tư nắm giữ đến ngày đáo hạn", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_II", groupName: "II. Đầu tư tài chính ngắn hạn", accounts: "Dư Nợ chi tiết TK 128 (1281, 1282, 1283, 1288) kỳ hạn còn lại ≤ 12 tháng", note: "Không bao gồm các khoản đã trình bày ở chỉ tiêu Các khoản tương đương tiền (Mã 112)." },
+            { code: "124", name: "Dự phòng đầu tư nắm giữ đến ngày đáo hạn (*)", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_II", groupName: "II. Đầu tư tài chính ngắn hạn", accounts: "Dư Có chi tiết TK 2292 (Ghi số âm trong ngoặc đơn)", isNegative: true, isNew: true, note: "Chỉ tiêu mới tách riêng theo Thông tư 99/2025/TT-BTC; ghi số âm (...)." },
+            { code: "125", name: "Đầu tư ngắn hạn khác", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_II", groupName: "II. Đầu tư tài chính ngắn hạn", accounts: "Dư Nợ chi tiết TK 2288 (kỳ hạn còn lại ≤ 12 tháng)", isNew: true, note: "Chỉ tiêu mới bổ sung trên Báo cáo tình hình tài chính theo Thông tư 99/2025/TT-BTC." },
+            { code: "126", name: "Dự phòng tổn thất đầu tư ngắn hạn khác (*)", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_II", groupName: "II. Đầu tư tài chính ngắn hạn", accounts: "Dư Có chi tiết TK 2292 (Ghi số âm trong ngoặc đơn)", isNegative: true, isNew: true, note: "Chỉ tiêu mới bổ sung theo Thông tư 99/2025/TT-BTC; ghi số âm (...)." },
+
+            { code: "130", name: "Các khoản phải thu ngắn hạn", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_III", groupName: "III. Các khoản phải thu ngắn hạn", accounts: "Mã 130 = 131 + 132 + 133 + 134 + 135 + 136 + 137 + 139", note: "Tổng hợp các khoản phải thu có kỳ hạn thu hồi còn lại ≤ 12 tháng." },
+            { code: "131", name: "Phải thu ngắn hạn của khách hàng", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_III", groupName: "III. Các khoản phải thu ngắn hạn", accounts: "Dư Nợ chi tiết TK 131 (kỳ hạn thu hồi ≤ 12 tháng)", note: "Căn cứ tổng số dư Nợ chi tiết của TK 131 phân loại ngắn hạn." },
+            { code: "132", name: "Trả trước cho người bán ngắn hạn", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_III", groupName: "III. Các khoản phải thu ngắn hạn", accounts: "Dư Nợ chi tiết TK 331 (kỳ hạn ≤ 12 tháng)", note: "Số tiền đã ứng trước cho người bán hàng hóa, dịch vụ ngắn hạn." },
+            { code: "133", name: "Phải thu nội bộ ngắn hạn", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_III", groupName: "III. Các khoản phải thu ngắn hạn", accounts: "Dư Nợ chi tiết TK 136 (1362, 1363, 1368) ngắn hạn", note: "Các khoản phải thu giữa đơn vị cấp trên và đơn vị trực thuộc có kỳ hạn ≤ 12 tháng." },
+            { code: "134", name: "Phải thu theo tiến độ kế hoạch hợp đồng xây dựng", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_III", groupName: "III. Các khoản phải thu ngắn hạn", accounts: "Dư Nợ TK 337", note: "Chênh lệch doanh thu lũy kế đã ghi nhận lớn hơn số tiền lũy kế khách hàng phải thanh toán theo tiến độ." },
+            { code: "135", name: "Phải thu về cho vay ngắn hạn", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_III", groupName: "III. Các khoản phải thu ngắn hạn", accounts: "Dư Nợ chi tiết TK 1283 (kỳ hạn thu hồi ≤ 12 tháng)", note: "Các khoản cho vay theo khế ước có thời hạn thu hồi còn lại ≤ 12 tháng." },
+            { code: "136", name: "Phải thu ngắn hạn khác", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_III", groupName: "III. Các khoản phải thu ngắn hạn", accounts: "Dư Nợ chi tiết TK 138 (1388), TK 141, TK 244 (ngắn hạn)", note: "Bao gồm tạm ứng, ký quỹ ký cược ngắn hạn, phải thu cổ tức lợi nhuận..." },
+            { code: "137", name: "Dự phòng phải thu ngắn hạn khó đòi (*)", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_III", groupName: "III. Các khoản phải thu ngắn hạn", accounts: "Dư Có chi tiết TK 2293 (Ghi số âm trong ngoặc đơn)", isNegative: true, note: "Ghi số âm dưới hình thức trong ngoặc đơn (...)." },
+            { code: "139", name: "Tài sản thiếu chờ xử lý", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_III", groupName: "III. Các khoản phải thu ngắn hạn", accounts: "Dư Nợ TK 1381", note: "Giá trị tài sản thiếu hụt chưa xác định rõ nguyên nhân đang chờ quyết định xử lý." },
+
+            { code: "140", name: "Hàng tồn kho", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_IV", groupName: "IV. Hàng tồn kho", accounts: "Mã 140 = 141 + 149", note: "Phản ánh giá trị thuần của hàng tồn kho hiện có tại thời điểm báo cáo." },
+            { code: "141", name: "Hàng tồn kho", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_IV", groupName: "IV. Hàng tồn kho", accounts: "Dư Nợ các TK 151, 152, 153, 154, 155, 156, 157, 158 (trừ phần dở dang dài hạn ở Mã 251)", note: "Theo TT 99, TK 155 là 'Sản phẩm', TK 158 là 'Nguyên liệu, vật tư tại kho bảo thuế'." },
+            { code: "149", name: "Dự phòng giảm giá hàng tồn kho (*)", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_IV", groupName: "IV. Hàng tồn kho", accounts: "Dư Có TK 2294 (Ghi số âm trong ngoặc đơn)", isNegative: true, note: "Ghi số âm dưới hình thức trong ngoặc đơn (...)." },
+
+            { code: "150", name: "Tài sản sinh học ngắn hạn", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_V", groupName: "V. Tài sản sinh học ngắn hạn", accounts: "Mã 150 = 151 + 152 + 153", isNew: true, note: "Mục La Mã mới hoàn toàn trong Thông tư 99/2025/TT-BTC để phản ánh tài sản sinh học ngắn hạn." },
+            { code: "151", name: "Súc vật nuôi lấy sản phẩm một lần", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_V", groupName: "V. Tài sản sinh học ngắn hạn", accounts: "Dư Nợ chi tiết TK 2152 (chu kỳ ≤ 12 tháng)", isNew: true, note: "Chỉ tiêu mới theo Thông tư 99/2025/TT-BTC." },
+            { code: "152", name: "Cây trồng theo mùa vụ hoặc lấy sản phẩm một lần", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_V", groupName: "V. Tài sản sinh học ngắn hạn", accounts: "Dư Nợ chi tiết TK 2153 (chu kỳ ≤ 12 tháng)", isNew: true, note: "Chỉ tiêu mới theo Thông tư 99/2025/TT-BTC." },
+            { code: "153", name: "Dự phòng tổn thất tài sản sinh học ngắn hạn (*)", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_V", groupName: "V. Tài sản sinh học ngắn hạn", accounts: "Dư Có chi tiết TK 2295 (Ghi số âm trong ngoặc đơn)", isNegative: true, isNew: true, note: "Chỉ tiêu mới theo Thông tư 99/2025/TT-BTC; ghi số âm (...)." },
+
+            { code: "160", name: "Tài sản ngắn hạn khác", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_VI", groupName: "VI. Tài sản ngắn hạn khác", accounts: "Mã 160 = 161 + 162 + 163 + 164 + 165", isNew: true, note: "TT 99 chuyển nhóm Tài sản ngắn hạn khác từ Mã 150 sang Mã 160 để nhường Mã 150 cho Tài sản sinh học ngắn hạn." },
+            { code: "161", name: "Chi phí chờ phân bổ ngắn hạn", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_VI", groupName: "VI. Tài sản ngắn hạn khác", accounts: "Dư Nợ chi tiết TK 242 (thời gian phân bổ còn lại ≤ 12 tháng)", isNew: true, note: "Cập nhật tên từ TK 242 'Chi phí chờ phân bổ' và mã số 161 theo TT 99/2025/TT-BTC." },
+            { code: "162", name: "Thuế GTGT được khấu trừ", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_VI", groupName: "VI. Tài sản ngắn hạn khác", accounts: "Dư Nợ TK 133", isNew: true, note: "Mã số cập nhật thành 162 theo Phụ lục IV Thông tư 99/2025/TT-BTC." },
+            { code: "163", name: "Thuế và các khoản khác phải thu Nhà nước", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_VI", groupName: "VI. Tài sản ngắn hạn khác", accounts: "Dư Nợ chi tiết TK 333, TK 1383", isNew: true, note: "Mã số cập nhật thành 163 theo Phụ lục IV Thông tư 99/2025/TT-BTC." },
+            { code: "164", name: "Giao dịch mua bán lại trái phiếu Chính phủ", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_VI", groupName: "VI. Tài sản ngắn hạn khác", accounts: "Dư Nợ TK 171", isNew: true, note: "Mã số cập nhật thành 164 theo Phụ lục IV Thông tư 99/2025/TT-BTC." },
+            { code: "165", name: "Tài sản ngắn hạn khác", part: "A", partName: "A - Tài sản ngắn hạn", group: "tsnh_VI", groupName: "VI. Tài sản ngắn hạn khác", accounts: "Các tài sản ngắn hạn khác chưa phản ánh ở trên", isNew: true, note: "Mã số cập nhật thành 165 theo Phụ lục IV Thông tư 99/2025/TT-BTC." },
+
+            // --- PHẦN B: TÀI SẢN DÀI HẠN (35 CHỈ TIÊU) ---
+            { code: "200", name: "TÀI SẢN DÀI HẠN", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_tong", groupName: "Tổng hợp Tài sản dài hạn", accounts: "Mã 200 = 210 + 220 + 230 + 240 + 250 + 260 + 270", note: "Chỉ tiêu tổng hợp toàn bộ tài sản dài hạn trên Báo cáo tình hình tài chính." },
+            { code: "210", name: "Các khoản phải thu dài hạn", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_I", groupName: "I. Các khoản phải thu dài hạn", accounts: "Mã 210 = 211 + 212 + 213 + 214 + 215 + 216 + 219", note: "Tổng hợp các khoản phải thu có kỳ hạn thu hồi còn lại > 12 tháng." },
+            { code: "211", name: "Phải thu dài hạn của khách hàng", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_I", groupName: "I. Các khoản phải thu dài hạn", accounts: "Dư Nợ chi tiết TK 131 (kỳ hạn thu hồi > 12 tháng)", note: "Căn cứ chi tiết TK 131 phân loại dài hạn." },
+            { code: "212", name: "Trả trước cho người bán dài hạn", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_I", groupName: "I. Các khoản phải thu dài hạn", accounts: "Dư Nợ chi tiết TK 331 (kỳ hạn > 12 tháng)", note: "Số tiền ứng trước cho người bán có thời hạn nhận hàng/dịch vụ > 12 tháng." },
+            { code: "213", name: "Vốn kinh doanh ở đơn vị trực thuộc", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_I", groupName: "I. Các khoản phải thu dài hạn", accounts: "Dư Nợ TK 1361", note: "Chỉ lập trên BCTC của đơn vị cấp trên giao vốn cho đơn vị trực thuộc hạch toán phụ thuộc." },
+            { code: "214", name: "Phải thu nội bộ dài hạn", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_I", groupName: "I. Các khoản phải thu dài hạn", accounts: "Dư Nợ chi tiết TK 136 (1362, 1363, 1368) dài hạn", note: "Các khoản phải thu nội bộ khác có kỳ hạn thu hồi > 12 tháng." },
+            { code: "215", name: "Phải thu về cho vay dài hạn", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_I", groupName: "I. Các khoản phải thu dài hạn", accounts: "Dư Nợ chi tiết TK 1283 (kỳ hạn thu hồi > 12 tháng)", note: "Các khoản cho vay có thời hạn thu hồi còn lại > 12 tháng." },
+            { code: "216", name: "Phải thu dài hạn khác", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_I", groupName: "I. Các khoản phải thu dài hạn", accounts: "Dư Nợ chi tiết TK 1388, TK 244 (dài hạn)", note: "Bao gồm ký quỹ, ký cược dài hạn và các khoản phải thu dài hạn khác." },
+            { code: "219", name: "Dự phòng phải thu dài hạn khó đòi (*)", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_I", groupName: "I. Các khoản phải thu dài hạn", accounts: "Dư Có chi tiết TK 2293 (Ghi số âm trong ngoặc đơn)", isNegative: true, note: "Ghi số âm dưới hình thức trong ngoặc đơn (...)." },
+
+            { code: "220", name: "Tài sản cố định", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_II", groupName: "II. Tài sản cố định", accounts: "Mã 220 = 221 + 224 + 227", note: "Phản ánh toàn bộ giá trị còn lại của các loại tài sản cố định tại thời điểm báo cáo." },
+            { code: "221", name: "Tài sản cố định hữu hình", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_II", groupName: "II. Tài sản cố định", accounts: "Mã 221 = 222 + 223", note: "Giá trị còn lại của TSCĐ hữu hình." },
+            { code: "222", name: "- Nguyên giá (TSCĐ hữu hình)", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_II", groupName: "II. Tài sản cố định", accounts: "Dư Nợ TK 211", note: "Phản ánh toàn bộ nguyên giá TSCĐ hữu hình hiện có." },
+            { code: "223", name: "- Giá trị hao mòn lũy kế (TSCĐ hữu hình) (*)", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_II", groupName: "II. Tài sản cố định", accounts: "Dư Có TK 2141 (Ghi số âm trong ngoặc đơn)", isNegative: true, note: "Ghi số âm dưới hình thức trong ngoặc đơn (...)." },
+            { code: "224", name: "Tài sản cố định thuê tài chính", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_II", groupName: "II. Tài sản cố định", accounts: "Mã 224 = 225 + 226", note: "Giá trị còn lại của TSCĐ thuê tài chính." },
+            { code: "225", name: "- Nguyên giá (TSCĐ thuê tài chính)", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_II", groupName: "II. Tài sản cố định", accounts: "Dư Nợ TK 212", note: "Phản ánh toàn bộ nguyên giá TSCĐ thuê tài chính." },
+            { code: "226", name: "- Giá trị hao mòn lũy kế (TSCĐ thuê tài chính) (*)", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_II", groupName: "II. Tài sản cố định", accounts: "Dư Có TK 2142 (Ghi số âm trong ngoặc đơn)", isNegative: true, note: "Ghi số âm dưới hình thức trong ngoặc đơn (...)." },
+            { code: "227", name: "Tài sản cố định vô hình", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_II", groupName: "II. Tài sản cố định", accounts: "Mã 227 = 228 + 229", note: "Giá trị còn lại của TSCĐ vô hình." },
+            { code: "228", name: "- Nguyên giá (TSCĐ vô hình)", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_II", groupName: "II. Tài sản cố định", accounts: "Dư Nợ TK 213", note: "Phản ánh toàn bộ nguyên giá TSCĐ vô hình." },
+            { code: "229", name: "- Giá trị hao mòn lũy kế (TSCĐ vô hình) (*)", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_II", groupName: "II. Tài sản cố định", accounts: "Dư Có TK 2143 (Ghi số âm trong ngoặc đơn)", isNegative: true, note: "Ghi số âm dưới hình thức trong ngoặc đơn (...)." },
+
+            { code: "230", name: "Tài sản sinh học dài hạn", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_III", groupName: "III. Tài sản sinh học dài hạn", accounts: "Mã 230 = 231 + 232 + 235 + 236 + 237 + 238", isNew: true, note: "Mục La Mã mới hoàn toàn trong Thông tư 99/2025/TT-BTC (đẩy Bất động sản đầu tư sang Mã 240)." },
+            { code: "231", name: "Súc vật nuôi cho sản phẩm định kỳ chưa đạt đến giai đoạn trưởng thành", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_III", groupName: "III. Tài sản sinh học dài hạn", accounts: "Dư Nợ TK 21511", isNew: true, note: "Chỉ tiêu mới theo Thông tư 99/2025/TT-BTC." },
+            { code: "232", name: "Súc vật nuôi cho sản phẩm định kỳ đạt đến giai đoạn trưởng thành", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_III", groupName: "III. Tài sản sinh học dài hạn", accounts: "Mã 232 = 233 + 234", isNew: true, note: "Giá trị còn lại của súc vật nuôi cho sản phẩm định kỳ đạt giai đoạn trưởng thành." },
+            { code: "233", name: "- Nguyên giá (Súc vật nuôi cho sản phẩm định kỳ trưởng thành)", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_III", groupName: "III. Tài sản sinh học dài hạn", accounts: "Dư Nợ TK 215121", isNew: true, note: "Chỉ tiêu cấp 4 chi tiết theo Thông tư 99/2025/TT-BTC." },
+            { code: "234", name: "- Giá trị khấu hao lũy kế (Súc vật nuôi cho sản phẩm định kỳ trưởng thành) (*)", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_III", groupName: "III. Tài sản sinh học dài hạn", accounts: "Dư Có TK 215122 (Ghi số âm trong ngoặc đơn)", isNegative: true, isNew: true, note: "Chỉ tiêu mới theo Thông tư 99/2025/TT-BTC; ghi số âm (...)." },
+            { code: "235", name: "Súc vật nuôi lấy sản phẩm một lần", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_III", groupName: "III. Tài sản sinh học dài hạn", accounts: "Dư Nợ chi tiết TK 2152 (chu kỳ > 12 tháng)", isNew: true, note: "Chỉ tiêu mới theo Thông tư 99/2025/TT-BTC." },
+            { code: "236", name: "Cây trồng theo mùa vụ hoặc lấy sản phẩm một lần", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_III", groupName: "III. Tài sản sinh học dài hạn", accounts: "Dư Nợ chi tiết TK 2153 (chu kỳ > 12 tháng)", isNew: true, note: "Chỉ tiêu mới theo Thông tư 99/2025/TT-BTC." },
+            { code: "237", name: "Tài sản sinh học dài hạn khác", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_III", groupName: "III. Tài sản sinh học dài hạn", accounts: "Dư Nợ chi tiết TK 215 (tài sản sinh học dài hạn khác)", isNew: true, note: "Chỉ tiêu mới theo Thông tư 99/2025/TT-BTC." },
+            { code: "238", name: "Dự phòng tổn thất tài sản sinh học dài hạn (*)", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_III", groupName: "III. Tài sản sinh học dài hạn", accounts: "Dư Có chi tiết TK 2295 (Ghi số âm trong ngoặc đơn)", isNegative: true, isNew: true, note: "Chỉ tiêu mới theo Thông tư 99/2025/TT-BTC; ghi số âm (...)." },
+
+            { code: "240", name: "Bất động sản đầu tư", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_IV", groupName: "IV. Bất động sản đầu tư", accounts: "Mã 240 = 241 + 242", isNew: true, note: "TT 99 chuyển BĐSĐT từ Mã 230 sang Mã 240." },
+            { code: "241", name: "- Nguyên giá (Bất động sản đầu tư)", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_IV", groupName: "IV. Bất động sản đầu tư", accounts: "Dư Nợ TK 217", isNew: true, note: "Mã số cập nhật thành 241 theo Phụ lục IV Thông tư 99/2025/TT-BTC." },
+            { code: "242", name: "- Giá trị hao mòn lũy kế (Bất động sản đầu tư) (*)", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_IV", groupName: "IV. Bất động sản đầu tư", accounts: "Dư Có TK 2147 (Ghi số âm trong ngoặc đơn)", isNegative: true, isNew: true, note: "Mã số cập nhật thành 242 theo Phụ lục IV TT 99; ghi số âm (...)." },
+
+            { code: "250", name: "Tài sản dở dang dài hạn", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_V", groupName: "V. Tài sản dở dang dài hạn", accounts: "Mã 250 = 251 + 252", isNew: true, note: "TT 99 chuyển Tài sản dở dang dài hạn từ Mã 240 sang Mã 250." },
+            { code: "251", name: "Chi phí sản xuất, kinh doanh dở dang dài hạn", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_V", groupName: "V. Tài sản dở dang dài hạn", accounts: "Dư Nợ chi tiết TK 154 (vượt quá 1 chu kỳ KD thông thường) trừ dự phòng (nếu có)", isNew: true, note: "Mã số cập nhật thành 251 theo Phụ lục IV Thông tư 99/2025/TT-BTC." },
+            { code: "252", name: "Chi phí xây dựng cơ bản dở dang", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_V", groupName: "V. Tài sản dở dang dài hạn", accounts: "Dư Nợ TK 241 (2411, 2412, 2413, 2414)", isNew: true, note: "Mã số cập nhật thành 252 theo Phụ lục IV Thông tư 99/2025/TT-BTC." },
+
+            { code: "260", name: "Đầu tư tài chính dài hạn", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_VI", groupName: "VI. Đầu tư tài chính dài hạn", accounts: "Mã 260 = 261 + 262 + 263 + 264 + 265 + 266", isNew: true, note: "TT 99 chuyển Đầu tư TC dài hạn sang Mã 260 và bổ sung Mã 266 (Dự phòng ĐT nắm giữ đến ngày đáo hạn)." },
+            { code: "261", name: "Đầu tư vào công ty con", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_VI", groupName: "VI. Đầu tư tài chính dài hạn", accounts: "Dư Nợ TK 221", isNew: true, note: "Mã số cập nhật thành 261 theo Phụ lục IV Thông tư 99/2025/TT-BTC." },
+            { code: "262", name: "Đầu tư vào công ty liên doanh, liên kết", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_VI", groupName: "VI. Đầu tư tài chính dài hạn", accounts: "Dư Nợ TK 222", isNew: true, note: "Mã số cập nhật thành 262 theo Phụ lục IV Thông tư 99/2025/TT-BTC." },
+            { code: "263", name: "Đầu tư góp vốn vào đơn vị khác", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_VI", groupName: "VI. Đầu tư tài chính dài hạn", accounts: "Dư Nợ TK 2281, chi tiết TK 2288 (dài hạn)", isNew: true, note: "Mã số cập nhật thành 263 theo Phụ lục IV Thông tư 99/2025/TT-BTC." },
+            { code: "264", name: "Dự phòng đầu tư tài chính dài hạn (*)", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_VI", groupName: "VI. Đầu tư tài chính dài hạn", accounts: "Dư Có chi tiết TK 2292 (Ghi số âm trong ngoặc đơn)", isNegative: true, isNew: true, note: "Dự phòng tổn thất đầu tư vào công ty con, liên doanh liên kết, góp vốn đơn vị khác; ghi số âm (...)." },
+            { code: "265", name: "Đầu tư nắm giữ đến ngày đáo hạn", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_VI", groupName: "VI. Đầu tư tài chính dài hạn", accounts: "Dư Nợ chi tiết TK 128 (1281, 1282, 1283, 1288) kỳ hạn còn lại > 12 tháng", isNew: true, note: "Mã số cập nhật thành 265 theo Phụ lục IV Thông tư 99/2025/TT-BTC." },
+            { code: "266", name: "Dự phòng đầu tư nắm giữ đến ngày đáo hạn (*)", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_VI", groupName: "VI. Đầu tư tài chính dài hạn", accounts: "Dư Có chi tiết TK 2292 (Ghi số âm trong ngoặc đơn)", isNegative: true, isNew: true, note: "Chỉ tiêu mới bổ sung theo Thông tư 99/2025/TT-BTC; ghi số âm (...)." },
+
+            { code: "270", name: "Tài sản dài hạn khác", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_VII", groupName: "VII. Tài sản dài hạn khác", accounts: "Mã 270 = 271 + 272 + 273 + 274", isNew: true, note: "TT 99 chuyển nhóm Tài sản dài hạn khác sang Mã 270." },
+            { code: "271", name: "Chi phí chờ phân bổ dài hạn", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_VII", groupName: "VII. Tài sản dài hạn khác", accounts: "Dư Nợ chi tiết TK 242 (thời gian phân bổ còn lại > 12 tháng)", isNew: true, note: "Cập nhật tên từ TK 242 'Chi phí chờ phân bổ' và mã số 271 theo TT 99/2025/TT-BTC." },
+            { code: "272", name: "Tài sản thuế thu nhập hoãn lại", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_VII", groupName: "VII. Tài sản dài hạn khác", accounts: "Dư Nợ TK 243", isNew: true, note: "Mã số cập nhật thành 272 theo Phụ lục IV Thông tư 99/2025/TT-BTC." },
+            { code: "273", name: "Thiết bị, vật tư, phụ tùng thay thế dài hạn", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_VII", groupName: "VII. Tài sản dài hạn khác", accounts: "Dư Nợ chi tiết TK 152, TK 153 (thời gian dự trữ > 12 tháng) trừ dự phòng (nếu có)", isNew: true, note: "Mã số cập nhật thành 273 theo Phụ lục IV Thông tư 99/2025/TT-BTC." },
+            { code: "274", name: "Tài sản dài hạn khác", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_VII", groupName: "VII. Tài sản dài hạn khác", accounts: "Các tài sản dài hạn khác chưa phản ánh ở các chỉ tiêu trên", isNew: true, note: "Mã số cập nhật thành 274 theo Phụ lục IV Thông tư 99/2025/TT-BTC." },
+
+            { code: "280", name: "TỔNG CỘNG TÀI SẢN", part: "B", partName: "B - Tài sản dài hạn", group: "tsdh_tong", groupName: "Tổng hợp Tài sản dài hạn", accounts: "Mã 280 = Mã 100 + Mã 200", isNew: true, note: "Điểm thay đổi quan trọng của TT 99: Tổng cộng tài sản mang Mã số 280 (trước đây là 270)." },
+
+            // --- PHẦN C: NỢ PHẢI TRẢ (30 CHỈ TIÊU) ---
+            { code: "300", name: "NỢ PHẢI TRẢ", part: "C", partName: "C - Nợ phải trả", group: "npt_tong", groupName: "Tổng hợp Nợ phải trả", accounts: "Mã 300 = 310 + 330", note: "Chỉ tiêu tổng hợp toàn bộ nợ ngắn hạn và nợ dài hạn." },
+            { code: "310", name: "Nợ ngắn hạn", part: "C", partName: "C - Nợ phải trả", group: "npt_I", groupName: "I. Nợ ngắn hạn", accounts: "Mã 310 = 311 + 312 + 313 + 314 + 315 + 316 + 317 + 318 + 319 + 320 + 321 + 322 + 323 + 324 + 325", note: "Tổng hợp các khoản nợ có thời hạn thanh toán còn lại ≤ 12 tháng." },
+            { code: "311", name: "Phải trả người bán ngắn hạn", part: "C", partName: "C - Nợ phải trả", group: "npt_I", groupName: "I. Nợ ngắn hạn", accounts: "Dư Có chi tiết TK 331 (kỳ hạn thanh toán ≤ 12 tháng)", note: "Căn cứ tổng số dư Có chi tiết của TK 331 phân loại ngắn hạn." },
+            { code: "312", name: "Người mua trả tiền trước ngắn hạn", part: "C", partName: "C - Nợ phải trả", group: "npt_I", groupName: "I. Nợ ngắn hạn", accounts: "Dư Có chi tiết TK 131 (kỳ hạn ≤ 12 tháng)", note: "Số tiền khách hàng đã ứng trước để mua hàng hóa, dịch vụ ngắn hạn." },
+            { code: "313", name: "Phải trả cổ tức, lợi nhuận", part: "C", partName: "C - Nợ phải trả", group: "npt_I", groupName: "I. Nợ ngắn hạn", accounts: "Dư Có TK 332", isNew: true, note: "Chỉ tiêu mới tách riêng gắn với Tài khoản 332 theo Thông tư 99/2025/TT-BTC (đẩy Thuế sang Mã 314)." },
+            { code: "314", name: "Thuế và các khoản phải nộp Nhà nước", part: "C", partName: "C - Nợ phải trả", group: "npt_I", groupName: "I. Nợ ngắn hạn", accounts: "Dư Có chi tiết TK 333", isNew: true, note: "TT 99 cập nhật Mã số thành 314 (trước đây là 313)." },
+            { code: "315", name: "Phải trả người lao động", part: "C", partName: "C - Nợ phải trả", group: "npt_I", groupName: "I. Nợ ngắn hạn", accounts: "Dư Có TK 334", isNew: true, note: "TT 99 cập nhật Mã số thành 315 (trước đây là 314)." },
+            { code: "316", name: "Chi phí phải trả ngắn hạn", part: "C", partName: "C - Nợ phải trả", group: "npt_I", groupName: "I. Nợ ngắn hạn", accounts: "Dư Có chi tiết TK 335 (kỳ hạn ≤ 12 tháng)", isNew: true, note: "TT 99 cập nhật Mã số thành 316." },
+            { code: "317", name: "Phải trả nội bộ ngắn hạn", part: "C", partName: "C - Nợ phải trả", group: "npt_I", groupName: "I. Nợ ngắn hạn", accounts: "Dư Có chi tiết TK 336 (3362, 3363, 3368) ngắn hạn", isNew: true, note: "TT 99 cập nhật Mã số thành 317." },
+            { code: "318", name: "Phải trả theo tiến độ kế hoạch hợp đồng xây dựng", part: "C", partName: "C - Nợ phải trả", group: "npt_I", groupName: "I. Nợ ngắn hạn", accounts: "Dư Có TK 337", isNew: true, note: "TT 99 cập nhật Mã số thành 318." },
+            { code: "319", name: "Doanh thu chờ phân bổ ngắn hạn", part: "C", partName: "C - Nợ phải trả", group: "npt_I", groupName: "I. Nợ ngắn hạn", accounts: "Dư Có chi tiết TK 3387 (kỳ hạn ≤ 12 tháng)", isNew: true, note: "Cập nhật tên từ TK 3387 'Doanh thu chờ phân bổ' và mã số 319 theo TT 99/2025/TT-BTC." },
+            { code: "320", name: "Phải trả ngắn hạn khác", part: "C", partName: "C - Nợ phải trả", group: "npt_I", groupName: "I. Nợ ngắn hạn", accounts: "Dư Có chi tiết TK 338 (3381, 3382, 3383, 3384, 3386, 3388), TK 344 (ngắn hạn)", isNew: true, note: "TT 99 cập nhật Mã số thành 320." },
+            { code: "321", name: "Vay và nợ thuê tài chính ngắn hạn", part: "C", partName: "C - Nợ phải trả", group: "npt_I", groupName: "I. Nợ ngắn hạn", accounts: "Dư Có chi tiết TK 341 (3411, 3412) và TK 3431 (đến hạn trả ≤ 12 tháng)", isNew: true, note: "TT 99 cập nhật Mã số thành 321." },
+            { code: "322", name: "Dự phòng phải trả ngắn hạn", part: "C", partName: "C - Nợ phải trả", group: "npt_I", groupName: "I. Nợ ngắn hạn", accounts: "Dư Có chi tiết TK 352 (3521, 3522, 3523, 3525) ngắn hạn", isNew: true, note: "TT 99 cập nhật Mã số thành 322." },
+            { code: "323", name: "Quỹ khen thưởng, phúc lợi", part: "C", partName: "C - Nợ phải trả", group: "npt_I", groupName: "I. Nợ ngắn hạn", accounts: "Dư Có TK 353 (3531, 3532, 3533, 3534)", isNew: true, note: "TT 99 cập nhật Mã số thành 323 tại mục I. Nợ ngắn hạn." },
+            { code: "324", name: "Quỹ bình ổn giá", part: "C", partName: "C - Nợ phải trả", group: "npt_I", groupName: "I. Nợ ngắn hạn", accounts: "Dư Có TK 357", isNew: true, note: "TT 99 cập nhật Mã số thành 324." },
+            { code: "325", name: "Giao dịch mua bán lại trái phiếu Chính phủ", part: "C", partName: "C - Nợ phải trả", group: "npt_I", groupName: "I. Nợ ngắn hạn", accounts: "Dư Có TK 171", isNew: true, note: "TT 99 cập nhật Mã số thành 325." },
+
+            { code: "330", name: "Nợ dài hạn", part: "C", partName: "C - Nợ phải trả", group: "npt_II", groupName: "II. Nợ dài hạn", accounts: "Mã 330 = 331 + 332 + 333 + 334 + 335 + 336 + 337 + 338 + 339 + 340 + 341 + 342 + 343", note: "Tổng hợp các khoản nợ có thời hạn thanh toán còn lại > 12 tháng." },
+            { code: "331", name: "Phải trả người bán dài hạn", part: "C", partName: "C - Nợ phải trả", group: "npt_II", groupName: "II. Nợ dài hạn", accounts: "Dư Có chi tiết TK 331 (kỳ hạn thanh toán > 12 tháng)", note: "Căn cứ tổng số dư Có chi tiết của TK 331 phân loại dài hạn." },
+            { code: "332", name: "Người mua trả tiền trước dài hạn", part: "C", partName: "C - Nợ phải trả", group: "npt_II", groupName: "II. Nợ dài hạn", accounts: "Dư Có chi tiết TK 131 (kỳ hạn > 12 tháng)", note: "Số tiền khách hàng ứng trước cho hợp đồng dài hạn > 12 tháng." },
+            { code: "333", name: "Chi phí phải trả dài hạn", part: "C", partName: "C - Nợ phải trả", group: "npt_II", groupName: "II. Nợ dài hạn", accounts: "Dư Có chi tiết TK 335 (kỳ hạn > 12 tháng)", note: "Các khoản chi phí phải trả có thời hạn thanh toán > 12 tháng." },
+            { code: "334", name: "Phải trả nội bộ về vốn kinh doanh", part: "C", partName: "C - Nợ phải trả", group: "npt_II", groupName: "II. Nợ dài hạn", accounts: "Dư Có TK 3361", note: "Chỉ lập trên BCTC của đơn vị trực thuộc không có tư cách pháp nhân hạch toán phụ thuộc." },
+            { code: "335", name: "Phải trả nội bộ dài hạn", part: "C", partName: "C - Nợ phải trả", group: "npt_II", groupName: "II. Nợ dài hạn", accounts: "Dư Có chi tiết TK 336 (3362, 3363, 3368) dài hạn", note: "Các khoản phải trả nội bộ khác có thời hạn thanh toán > 12 tháng." },
+            { code: "336", name: "Doanh thu chờ phân bổ dài hạn", part: "C", partName: "C - Nợ phải trả", group: "npt_II", groupName: "II. Nợ dài hạn", accounts: "Dư Có chi tiết TK 3387 (kỳ hạn > 12 tháng)", isNew: true, note: "Tên cập nhật theo TT 99/2025/TT-BTC (trước đây là Doanh thu chưa thực hiện dài hạn)." },
+            { code: "337", name: "Phải trả dài hạn khác", part: "C", partName: "C - Nợ phải trả", group: "npt_II", groupName: "II. Nợ dài hạn", accounts: "Dư Có chi tiết TK 3388, TK 344 (kỳ hạn > 12 tháng)", note: "Bao gồm nhận ký quỹ, ký cược dài hạn và các khoản phải trả dài hạn khác." },
+            { code: "338", name: "Vay và nợ thuê tài chính dài hạn", part: "C", partName: "C - Nợ phải trả", group: "npt_II", groupName: "II. Nợ dài hạn", accounts: "Dư Có chi tiết TK 341 (3411, 3412) và TK 3431 (dài hạn > 12 tháng)", note: "Các khoản vay, nợ thuê tài chính và trái phiếu thường có thời hạn thanh toán còn lại > 12 tháng." },
+            { code: "339", name: "Trái phiếu chuyển đổi", part: "C", partName: "C - Nợ phải trả", group: "npt_II", groupName: "II. Nợ dài hạn", accounts: "Dư Có TK 3432 (phần nợ gốc trái phiếu chuyển đổi)", note: "Phản ánh giá trị phần nợ gốc của trái phiếu chuyển đổi do doanh nghiệp phát hành." },
+            { code: "340", name: "Cổ phiếu ưu đãi", part: "C", partName: "C - Nợ phải trả", group: "npt_II", groupName: "II. Nợ dài hạn", accounts: "Dư Có chi tiết TK 41112 (loại cổ phiếu ưu đãi bắt buộc phải mua lại)", note: "Cổ phiếu ưu đãi có đặc điểm của nợ phải trả theo chuẩn mực kế toán." },
+            { code: "341", name: "Thuế thu nhập hoãn lại phải trả", part: "C", partName: "C - Nợ phải trả", group: "npt_II", groupName: "II. Nợ dài hạn", accounts: "Dư Có TK 347", note: "Số thuế TNDN sẽ phải nộp trong tương lai tính trên chênh lệch tạm thời chịu thuế." },
+            { code: "342", name: "Dự phòng phải trả dài hạn", part: "C", partName: "C - Nợ phải trả", group: "npt_II", groupName: "II. Nợ dài hạn", accounts: "Dư Có chi tiết TK 352 (3521, 3522, 3523, 3525) dài hạn", note: "Các khoản dự phòng bảo hành công trình, tái cơ cấu, dự phòng phải trả khác dài hạn." },
+            { code: "343", name: "Quỹ phát triển khoa học và công nghệ", part: "C", partName: "C - Nợ phải trả", group: "npt_II", groupName: "II. Nợ dài hạn", accounts: "Dư Có TK 356 (3561 + 3562)", note: "Bao gồm cả quỹ chưa sử dụng (3561) và quỹ đã hình thành tài sản (3562)." },
+
+            // --- PHẦN D: VỐN CHỦ SỞ HỮU (16 CHỈ TIÊU) ---
+            { code: "400", name: "VỐN CHỦ SỞ HỮU", part: "D", partName: "D - Vốn chủ sở hữu", group: "vcsh_tong", groupName: "Tổng hợp Vốn chủ sở hữu", accounts: "Mã 400 = Mã 410", note: "Chỉ tiêu tổng hợp toàn bộ vốn chủ sở hữu của doanh nghiệp." },
+            { code: "410", name: "Vốn chủ sở hữu", part: "D", partName: "D - Vốn chủ sở hữu", group: "vcsh_I", groupName: "I. Vốn chủ sở hữu", accounts: "Mã 410 = 411 + 412 + 413 + 414 + 415 + 416 + 417 + 418 + 420 + 421", note: "Tổng hợp các khoản mục thuộc vốn chủ sở hữu." },
+            { code: "411", name: "Vốn góp của chủ sở hữu", part: "D", partName: "D - Vốn chủ sở hữu", group: "vcsh_I", groupName: "I. Vốn chủ sở hữu", accounts: "Mã 411 = 411a + 411b (Dư Có TK 4111)", note: "Phản ánh tổng số vốn thực góp của các chủ sở hữu." },
+            { code: "411a", name: "- Cổ phiếu phổ thông có quyền biểu quyết", part: "D", partName: "D - Vốn chủ sở hữu", group: "vcsh_I", groupName: "I. Vốn chủ sở hữu", accounts: "Dư Có TK 41111", note: "Mệnh giá cổ phiếu phổ thông có quyền biểu quyết đã phát hành." },
+            { code: "411b", name: "- Cổ phiếu ưu đãi", part: "D", partName: "D - Vốn chủ sở hữu", group: "vcsh_I", groupName: "I. Vốn chủ sở hữu", accounts: "Dư Có TK 41112 (loại phân loại là vốn chủ sở hữu)", note: "Mệnh giá cổ phiếu ưu đãi được phân loại là công cụ vốn chủ sở hữu." },
+            { code: "412", name: "Thặng dư vốn", part: "D", partName: "D - Vốn chủ sở hữu", group: "vcsh_I", groupName: "I. Vốn chủ sở hữu", accounts: "Dư Có TK 4112 (Ghi số âm nếu Dư Nợ TK 4112)", isNew: true, note: "Tên cập nhật theo TT 99/2025/TT-BTC (trước đây là Thặng dư vốn cổ phần)." },
+            { code: "413", name: "Quyền chọn chuyển đổi trái phiếu", part: "D", partName: "D - Vốn chủ sở hữu", group: "vcsh_I", groupName: "I. Vốn chủ sở hữu", accounts: "Dư Có TK 4113", note: "Cấu phần vốn của trái phiếu chuyển đổi tại thời điểm phát hành." },
+            { code: "414", name: "Vốn khác của chủ sở hữu", part: "D", partName: "D - Vốn chủ sở hữu", group: "vcsh_I", groupName: "I. Vốn chủ sở hữu", accounts: "Dư Có TK 4118", note: "Bao gồm vốn bổ sung từ lợi nhuận, tài sản được biếu tặng ghi tăng vốn..." },
+            { code: "415", name: "Cổ phiếu mua lại của chính mình (*)", part: "D", partName: "D - Vốn chủ sở hữu", group: "vcsh_I", groupName: "I. Vốn chủ sở hữu", accounts: "Dư Nợ TK 419 (Ghi số âm trong ngoặc đơn)", isNegative: true, isNew: true, note: "Tên cập nhật theo TT 99/2025/TT-BTC (trước đây là Cổ phiếu quỹ); luôn ghi số âm (...)." },
+            { code: "416", name: "Chênh lệch đánh giá lại tài sản", part: "D", partName: "D - Vốn chủ sở hữu", group: "vcsh_I", groupName: "I. Vốn chủ sở hữu", accounts: "Dư Có TK 412 (Ghi số âm nếu Dư Nợ TK 412)", note: "Chênh lệch do đánh giá lại tài sản theo quy định của pháp luật." },
+            { code: "417", name: "Chênh lệch tỷ giá hối đoái", part: "D", partName: "D - Vốn chủ sở hữu", group: "vcsh_I", groupName: "I. Vốn chủ sở hữu", accounts: "Dư Có TK 413 (Ghi số âm nếu Dư Nợ TK 413)", note: "Chênh lệch tỷ giá giai đoạn trước hoạt động của DNNN nắm 100% vốn điều lệ thực hiện dự án trọng điểm quốc gia hoặc chuyển đổi BCTC." },
+            { code: "418", name: "Quỹ đầu tư phát triển", part: "D", partName: "D - Vốn chủ sở hữu", group: "vcsh_I", groupName: "I. Vốn chủ sở hữu", accounts: "Dư Có TK 414", note: "Số hiện có của Quỹ đầu tư phát triển tại thời điểm lập báo cáo." },
+            { code: "420", name: "Quỹ khác thuộc vốn chủ sở hữu", part: "D", partName: "D - Vốn chủ sở hữu", group: "vcsh_I", groupName: "I. Vốn chủ sở hữu", accounts: "Dư Có TK 418", note: "TT 99 bỏ chỉ tiêu Quỹ hỗ trợ sắp xếp doanh nghiệp (Mã 419 cũ), nhảy từ Mã 418 sang Mã 420." },
+            { code: "421", name: "Lợi nhuận sau thuế chưa phân phối", part: "D", partName: "D - Vốn chủ sở hữu", group: "vcsh_I", groupName: "I. Vốn chủ sở hữu", accounts: "Mã 421 = 421a + 421b (Dư Có TK 421; ghi số âm nếu Dư Nợ TK 421)", note: "Phản ánh số lãi chưa phân phối hoặc số lỗ chưa xử lý tại thời điểm báo cáo." },
+            { code: "421a", name: "- LNST chưa phân phối lũy kế đến cuối kỳ trước", part: "D", partName: "D - Vốn chủ sở hữu", group: "vcsh_I", groupName: "I. Vốn chủ sở hữu", accounts: "Dư Có TK 4211 (Ghi số âm nếu Dư Nợ TK 4211)", note: "Lợi nhuận sau thuế chưa phân phối lũy kế từ các năm trước chuyển sang." },
+            { code: "421b", name: "- LNST chưa phân phối kỳ này", part: "D", partName: "D - Vốn chủ sở hữu", group: "vcsh_I", groupName: "I. Vốn chủ sở hữu", accounts: "Dư Có TK 4212 (Ghi số âm nếu Dư Nợ TK 4212)", note: "Lợi nhuận sau thuế chưa phân phối phát sinh trong kỳ báo cáo hiện tại." },
+            { code: "440", name: "TỔNG CỘNG NGUỒN VỐN", part: "D", partName: "D - Vốn chủ sở hữu", group: "vcsh_tong", groupName: "Tổng hợp Vốn chủ sở hữu", accounts: "Mã 440 = Mã 300 + Mã 400 (Luôn bằng Mã 280 - Tổng cộng tài sản)", isNew: true, note: "TT 99 bãi bỏ mục II. Nguồn kinh phí và quỹ khác (mã 430-432 cũ), tổng hợp trực tiếp vào Mã 440." }
+        ];
+
+        // ============================================================================
+        // 4. CẤU HÌNH CÁC BỘ THẺ & NHÓM LỌC CHO 4 PHÂN HỆ
+        // ============================================================================
+        const DECKS_CONFIG = {
+            1: [
+                { id: "l1_all", label: "Bộ Tổng Hợp (71 TK)", filter: () => true },
+                { id: "l1_tai_san", label: "1. Tài sản (33)", filter: x => x.category === "tai_san" },
+                { id: "l1_no_phai_tra", label: "2. Nợ phải trả (16)", filter: x => x.category === "no_phai_tra" },
+                { id: "l1_von_chu_so_huu", label: "3. Vốn chủ sở hữu (7)", filter: x => x.category === "von_chu_so_huu" },
+                { id: "l1_doanh_thu", label: "4. Doanh thu (3)", filter: x => x.category === "doanh_thu" },
+                { id: "l1_chi_phi_sxkd", label: "5. Chi phí SXKD (8)", filter: x => x.category === "chi_phi_sxkd" },
+                { id: "l1_thu_nhap_khac", label: "6. Thu nhập khác (1)", filter: x => x.category === "thu_nhap_khac" },
+                { id: "l1_chi_phi_khac", label: "7. Chi phí khác (2)", filter: x => x.category === "chi_phi_khac" },
+                { id: "l1_xac_dinh_kqkd", label: "8. Xác định KQKD (1)", filter: x => x.category === "xac_dinh_kqkd" },
+                { id: "l1_grp_dt", label: "Gộp Doanh thu & TN khác (4)", filter: x => ["doanh_thu", "thu_nhap_khac"].includes(x.category) },
+                { id: "l1_grp_cp", label: "Gộp Chi phí SXKD & Khác (10)", filter: x => ["chi_phi_sxkd", "chi_phi_khac"].includes(x.category) }
+            ],
+            2: [
+                { id: "l2_all", label: "Tổng Hợp Cấp 2 (101 TK)", filter: () => true },
+                { id: "l2_tai_san", label: "Tài sản (31)", filter: x => x.category === "tai_san" },
+                { id: "l2_no_phai_tra", label: "Nợ phải trả (34)", filter: x => x.category === "no_phai_tra" },
+                { id: "l2_von_chu_so_huu", label: "Vốn chủ sở hữu (6)", filter: x => x.category === "von_chu_so_huu" },
+                { id: "l2_chi_phi_sxkd", label: "Chi phí SXKD (28)", filter: x => x.category === "chi_phi_sxkd" },
+                { id: "l2_chi_phi_khac", label: "Chi phí khác (2)", filter: x => x.category === "chi_phi_khac" }
+            ],
+            3: [
+                { id: "l3_all", label: "Tổng Hợp BCTC (113 chỉ tiêu)", filter: () => true },
+                { id: "l3_part_A", label: "Phần A. Tài sản ngắn hạn (32)", filter: x => x.part === "A" },
+                { id: "l3_part_B", label: "Phần B. Tài sản dài hạn (35)", filter: x => x.part === "B" },
+                { id: "l3_part_C", label: "Phần C. Nợ phải trả (30)", filter: x => x.part === "C" },
+                { id: "l3_part_D", label: "Phần D. Vốn chủ sở hữu (16)", filter: x => x.part === "D" }
+            ],
+            4: [
+                { id: "l4_all", label: "Tổng Hợp (113 chỉ tiêu)", filter: () => true },
+                { id: "l4_part_A", label: "Phần A. Tài sản ngắn hạn (32)", filter: x => x.part === "A" },
+                { id: "l4_part_B", label: "Phần B. Tài sản dài hạn (35)", filter: x => x.part === "B" },
+                { id: "l4_part_C", label: "Phần C. Nợ phải trả (30)", filter: x => x.part === "C" },
+                { id: "l4_part_D", label: "Phần D. Vốn chủ sở hữu (16)", filter: x => x.part === "D" }
+            ]
+        };
+
+        const BCTC_ROMAN_GROUPS = [
+            { id: "tsnh_I", label: "A.I Tiền & TĐT (110–112)" },
+            { id: "tsnh_II", label: "A.II ĐTTC ngắn hạn (120–126)" },
+            { id: "tsnh_III", label: "A.III Phải thu ngắn hạn (130–139)" },
+            { id: "tsnh_IV", label: "A.IV Hàng tồn kho (140–149)" },
+            { id: "tsnh_V", label: "A.V Tài sản sinh học NH (150–153)" },
+            { id: "tsnh_VI", label: "A.VI Tài sản NH khác (160–165)" },
+            { id: "tsdh_I", label: "B.I Phải thu dài hạn (210–219)" },
+            { id: "tsdh_II", label: "B.II Tài sản cố định (220–229)" },
+            { id: "tsdh_III", label: "B.III Tài sản sinh học DH (230–238)" },
+            { id: "tsdh_IV", label: "B.IV BĐS đầu tư (240–242)" },
+            { id: "tsdh_V", label: "B.V TS dở dang dài hạn (250–252)" },
+            { id: "tsdh_VI", label: "B.VI ĐTTC dài hạn (260–266)" },
+            { id: "tsdh_VII", label: "B.VII Tài sản DH khác (270–274)" },
+            { id: "npt_I", label: "C.I Nợ ngắn hạn (310–325)" },
+            { id: "npt_II", label: "C.II Nợ dài hạn (330–343)" },
+            { id: "vcsh_I", label: "D.I Vốn chủ sở hữu (410–421b)" }
+        ];
+
+        // ============================================================================
+        // 5. QUẢN LÝ TRẠNG THÁI & LƯU LOCALSTORAGE AN TOÀN
+        // ============================================================================
+        const STORAGE_KEYS = {
+            1: "tt99_v2_tab1_l1",
+            2: "tt99_v2_tab2_l2",
+            3: "tt99_v2_tab3_bctc_code2name",
+            4: "tt99_v2_tab4_bctc_name2code"
+        };
+
+        let progressStore = { 1: {}, 2: {}, 3: {}, 4: {} };
+
+        function loadAllProgress() {
+            [1, 2, 3, 4].forEach(tabId => {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEYS[tabId]);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (parsed && typeof parsed === "object") {
+                            progressStore[tabId] = parsed;
+                        }
+                    }
+                } catch (err) {
+                    progressStore[tabId] = {};
+                }
+            });
+        }
+
+        function saveTabProgress(tabId) {
+            try {
+                localStorage.setItem(STORAGE_KEYS[tabId], JSON.stringify(progressStore[tabId]));
+            } catch (err) {
+                // Bỏ qua nếu trình duyệt chặn localStorage (chế độ ẩn danh nghiêm ngặt)
+            }
+            updateHeaderProgress();
+        }
+
+        let currentTab = 1;
+        let currentDeckId = "l1_all";
+        let currentDeckLabel = "Bộ Tổng Hợp (71 TK)";
+        let fullCards = [];
+        let activeCards = [];
+        let currentIndex = 0;
+        let isFlipped = false;
+        let isReviewOnly = false;
+        let showHint = true;
+        let dirStatusFilter = "all";
+
+        function getTabSourceData(tabId) {
+            if (tabId === 1) return ACCOUNTS_L1;
+            if (tabId === 2) return ACCOUNTS_L2;
+            return BCTC_ITEMS;
+        }
+
+        // ============================================================================
+        // 6. CẬP NHẬT GIAO DIỆN TAB & BỘ LỌC
+        // ============================================================================
+        function updateHeaderProgress() {
+            const source = getTabSourceData(currentTab);
+            const pMap = progressStore[currentTab] || {};
+            const mastered = source.filter(item => pMap[item.code] === "mastered").length;
+            const total = source.length;
+            const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+
+            const colors = { 1: "text-indigo-600", 2: "text-teal-600", 3: "text-amber-600", 4: "text-violet-600" };
+            document.getElementById("desktopProgressText").innerHTML = `Đã thuộc: <strong class="${colors[currentTab]}">${mastered} / ${total}</strong> (${pct}%)`;
+            document.getElementById("mobileProgressBadge").textContent = `${mastered}/${total}`;
+        }
+
+        function switchTab(tabId) {
+            currentTab = tabId;
+            dirStatusFilter = "all";
+            document.getElementById("directorySearchInput").value = "";
+            document.getElementById("clearSearchBtn").classList.add("hidden");
+            updateDirFilterButtons();
+
+            // Cập nhật style 4 nút Tab trên header
+            const tabTheme = {
+                1: { activeBtn: "bg-white text-indigo-700 shadow-sm", activePill: "bg-indigo-100 text-indigo-700", logo: "bg-indigo-600 shadow-indigo-200" },
+                2: { activeBtn: "bg-white text-teal-700 shadow-sm", activePill: "bg-teal-100 text-teal-700", logo: "bg-teal-600 shadow-teal-200" },
+                3: { activeBtn: "bg-white text-amber-700 shadow-sm", activePill: "bg-amber-100 text-amber-700", logo: "bg-amber-600 shadow-amber-200" },
+                4: { activeBtn: "bg-white text-violet-700 shadow-sm", activePill: "bg-violet-100 text-violet-700", logo: "bg-violet-600 shadow-violet-200" }
+            };
+
+            document.getElementById("brandLogoBox").className = `w-10 h-10 rounded-2xl ${tabTheme[tabId].logo} text-white flex items-center justify-center shadow-md shrink-0 transition-colors`;
+
+            [1, 2, 3, 4].forEach(id => {
+                const btn = document.getElementById(`navTab${id}`);
+                const pill = btn.querySelector("span:first-child");
+                if (id === tabId) {
+                    btn.className = `px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${tabTheme[id].activeBtn}`;
+                    pill.className = `w-4 h-4 rounded-full text-[10px] font-black flex items-center justify-center ${tabTheme[id].activePill}`;
+                } else {
+                    btn.className = "px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900";
+                    pill.className = "w-4 h-4 rounded-full bg-slate-200 text-slate-700 text-[10px] font-black flex items-center justify-center";
+                }
+            });
+
+            // Cập nhật tiêu đề phân hệ
+            const meta = {
+                1: {
+                    badge: "PHẦN 1 • TÀI KHOẢN CẤP 1",
+                    badgeCls: "bg-indigo-50 text-indigo-700 border-indigo-200",
+                    title: "Hệ Thống 71 Tài Khoản Cấp 1 (Phụ Lục II - TT 99/2025/TT-BTC)",
+                    sub: "Học thuộc thuần số hiệu và tên gọi 71 tài khoản cấp 1 (không lồng danh sách cấp 2 ở mặt sau).",
+                    dirTitle: "Bảng Tra Cứu Nhanh — Phần 1: 71 Tài Khoản Cấp 1"
+                },
+                2: {
+                    badge: "PHẦN 2 • TÀI KHOẢN CẤP 2",
+                    badgeCls: "bg-teal-50 text-teal-700 border-teal-200",
+                    title: "Hệ Thống 101 Tài Khoản Cấp 2 Thuộc 23 Tài Khoản Cấp 1",
+                    sub: "Học chi tiết 101 tài khoản cấp 2 theo Phụ lục II Thông tư 99/2025/TT-BTC (kèm danh sách cấp 3, cấp 4 trực thuộc).",
+                    dirTitle: "Bảng Tra Cứu Nhanh — Phần 2: 101 Tài Khoản Cấp 2"
+                },
+                3: {
+                    badge: "PHẦN 3 • BÁO CÁO TÌNH HÌNH TÀI CHÍNH (MÃ → TÊN)",
+                    badgeCls: "bg-amber-50 text-amber-800 border-amber-200",
+                    title: "Biểu Mẫu Báo Cáo Tài Chính — Mẫu Số B 01 - DN (113 Chỉ Tiêu)",
+                    sub: "Nhìn Mã số chỉ tiêu (100 → 440) để ghi nhớ Tên khoản mục và Tài khoản kế toán liên quan theo Phụ lục IV TT 99/2025/TT-BTC.",
+                    dirTitle: "Bảng Tra Cứu Nhanh — Phần 3: 113 Chỉ Tiêu BCTC (Mã → Tên)"
+                },
+                4: {
+                    badge: "PHẦN 4 • LUYỆN MÃ SỐ BCTC (TÊN → MÃ)",
+                    badgeCls: "bg-violet-50 text-violet-800 border-violet-200",
+                    title: "Luyện Phản Xạ Gọi Mã Số BCTC Từ Tên Khoản Mục (113 Chỉ Tiêu)",
+                    sub: "Đảo chiều luyện tập: Nhìn Tên chỉ tiêu Báo cáo tình hình tài chính để nhớ chính xác Mã số và Tài khoản lấy số liệu.",
+                    dirTitle: "Bảng Tra Cứu Nhanh — Phần 4: 113 Chỉ Tiêu BCTC (Tên → Mã)"
+                }
+            }[tabId];
+
+            const badgeEl = document.getElementById("sectionBadge");
+            badgeEl.textContent = meta.badge;
+            badgeEl.className = `px-2.5 py-0.5 rounded-full text-xs font-extrabold border ${meta.badgeCls}`;
+            document.getElementById("sectionTitle").textContent = meta.title;
+            document.getElementById("sectionSubtitle").textContent = meta.sub;
+            document.getElementById("directoryTitle").textContent = meta.dirTitle;
+
+            updateHeaderProgress();
+
+            // Khởi chạy bộ tổng hợp đầu tiên của Tab
+            const defaultDeck = DECKS_CONFIG[tabId][0];
+            selectDeck(defaultDeck.id);
+        }
+
+        function renderDeckButtons() {
+            const primaryContainer = document.getElementById("primaryDeckButtons");
+            const secondaryWrapper = document.getElementById("secondaryFilterWrapper");
+            const secondaryContainer = document.getElementById("secondaryDeckButtons");
+            const secondaryLabel = document.getElementById("secondaryFilterLabel");
+
+            const pMap = progressStore[currentTab] || {};
+            const source = getTabSourceData(currentTab);
+
+            const activeDeckStyles = {
+                1: "bg-indigo-600 text-white border-indigo-600 shadow-sm",
+                2: "bg-teal-600 text-white border-teal-600 shadow-sm",
+                3: "bg-amber-600 text-white border-amber-600 shadow-sm",
+                4: "bg-violet-600 text-white border-violet-600 shadow-sm"
+            };
+
+            // Render hàng nút chính
+            primaryContainer.innerHTML = DECKS_CONFIG[currentTab].map(deck => {
+                const items = source.filter(deck.filter);
+                const done = items.filter(i => pMap[i.code] === "mastered").length;
+                const isSelected = currentDeckId === deck.id;
+                const cls = isSelected
+                    ? activeDeckStyles[currentTab]
+                    : "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200";
+
+                return `
+                    <button onclick="selectDeck('${deck.id}')" class="px-3 py-2 rounded-xl border text-xs font-bold transition-all flex items-center gap-2 ${cls}">
+                        <span>${deck.label}</span>
+                        <span class="px-1.5 py-0.5 rounded-md text-[10px] ${isSelected ? 'bg-white/20 text-white' : 'bg-white text-slate-500 border border-slate-200'}">${done}/${items.length}</span>
+                    </button>
+                `;
+            }).join("");
+
+            // Render hàng nút chi tiết (Tab 2: 23 TK Mẹ; Tab 3 & 4: 16 Nhóm La Mã)
+            if (currentTab === 1) {
+                secondaryWrapper.classList.add("hidden");
+            } else if (currentTab === 2) {
+                secondaryWrapper.classList.remove("hidden");
+                secondaryLabel.textContent = "Lọc nhanh theo từng Tài khoản Cấp 1 (23 TK mẹ có mở cấp 2):";
+                const parents = ACCOUNTS_L1.filter(a => a.subs.some(s => s.level === 2));
+
+                secondaryContainer.innerHTML = parents.map(p => {
+                    const deckId = `l2_parent_${p.code}`;
+                    const items = ACCOUNTS_L2.filter(x => x.parentCode === p.code);
+                    const done = items.filter(i => pMap[i.code] === "mastered").length;
+                    const isSelected = currentDeckId === deckId;
+                    const cls = isSelected
+                        ? "bg-teal-600 text-white border-teal-600 shadow-sm"
+                        : "bg-white hover:bg-teal-50 text-slate-700 border-slate-200 hover:border-teal-300";
+
+                    return `
+                        <button onclick="selectParentDeck('${p.code}')" class="px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all flex items-center gap-1.5 ${cls}" title="TK ${p.code} - ${p.name}">
+                            <span class="font-extrabold">TK ${p.code}</span>
+                            <span class="truncate max-w-[110px] opacity-85">${p.name}</span>
+                            <span class="text-[10px] font-bold px-1.5 py-0.2 rounded ${isSelected ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'}">${done}/${items.length}</span>
+                        </button>
+                    `;
+                }).join("");
+            } else {
+                secondaryWrapper.classList.remove("hidden");
+                secondaryLabel.textContent = "Lọc nhanh theo 16 Nhóm mục La Mã (I – VII) của Mẫu B 01 - DN:";
+                const activeGroupCls = currentTab === 3
+                    ? "bg-amber-600 text-white border-amber-600 shadow-sm"
+                    : "bg-violet-600 text-white border-violet-600 shadow-sm";
+                const hoverGroupCls = currentTab === 3
+                    ? "bg-white hover:bg-amber-50 text-slate-700 border-slate-200 hover:border-amber-300"
+                    : "bg-white hover:bg-violet-50 text-slate-700 border-slate-200 hover:border-violet-300";
+
+                secondaryContainer.innerHTML = BCTC_ROMAN_GROUPS.map(g => {
+                    const deckId = `bctc_grp_${g.id}`;
+                    const items = BCTC_ITEMS.filter(x => x.group === g.id);
+                    const done = items.filter(i => pMap[i.code] === "mastered").length;
+                    const isSelected = currentDeckId === deckId;
+
+                    return `
+                        <button onclick="selectBctcGroupDeck('${g.id}')" class="px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all flex items-center gap-1.5 ${isSelected ? activeGroupCls : hoverGroupCls}">
+                            <span>${g.label}</span>
+                            <span class="text-[10px] font-bold px-1.5 py-0.2 rounded ${isSelected ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'}">${done}/${items.length}</span>
+                        </button>
+                    `;
+                }).join("");
+            }
+        }
+
+        function selectDeck(deckId, targetCode = null) {
+            const deck = DECKS_CONFIG[currentTab].find(d => d.id === deckId);
+            if (!deck) return;
+
+            currentDeckId = deck.id;
+            currentDeckLabel = deck.label;
+            fullCards = getTabSourceData(currentTab).filter(deck.filter);
+            activeCards = [...fullCards];
+            isReviewOnly = false;
+            currentIndex = 0;
+
+            if (targetCode) {
+                const idx = activeCards.findIndex(c => c.code === targetCode);
+                if (idx !== -1) currentIndex = idx;
+            }
+
+            showStudyView();
+            renderDeckButtons();
+            renderCard();
+            renderDirectoryTable();
+        }
+
+        function selectParentDeck(parentCode, targetCode = null) {
+            const parent = ACCOUNTS_L1.find(a => a.code === parentCode);
+            if (!parent) return;
+
+            currentDeckId = `l2_parent_${parentCode}`;
+            currentDeckLabel = `TK ${parent.code} - ${parent.name}`;
+            fullCards = ACCOUNTS_L2.filter(x => x.parentCode === parentCode);
+            activeCards = [...fullCards];
+            isReviewOnly = false;
+            currentIndex = 0;
+
+            if (targetCode) {
+                const idx = activeCards.findIndex(c => c.code === targetCode);
+                if (idx !== -1) currentIndex = idx;
+            }
+
+            showStudyView();
+            renderDeckButtons();
+            renderCard();
+            renderDirectoryTable();
+        }
+
+        function selectBctcGroupDeck(groupId, targetCode = null) {
+            const grp = BCTC_ROMAN_GROUPS.find(g => g.id === groupId);
+            if (!grp) return;
+
+            currentDeckId = `bctc_grp_${groupId}`;
+            currentDeckLabel = grp.label;
+            fullCards = BCTC_ITEMS.filter(x => x.group === groupId);
+            activeCards = [...fullCards];
+            isReviewOnly = false;
+            currentIndex = 0;
+
+            if (targetCode) {
+                const idx = activeCards.findIndex(c => c.code === targetCode);
+                if (idx !== -1) currentIndex = idx;
+            }
+
+            showStudyView();
+            renderDeckButtons();
+            renderCard();
+            renderDirectoryTable();
+        }
+
+        function showStudyView() {
+            document.getElementById("studyArea").classList.remove("hidden");
+            document.getElementById("summaryArea").classList.add("hidden");
+            document.getElementById("activeDeckName").textContent = currentDeckLabel;
+
+            const revPill = document.getElementById("reviewOnlyPill");
+            if (isReviewOnly) revPill.classList.remove("hidden");
+            else revPill.classList.add("hidden");
+
+            const hintBtn = document.getElementById("toggleHintBtn");
+            const hintBtnText = document.getElementById("toggleHintBtnText");
+            const progressBar = document.getElementById("deckProgressBar");
+            const nextBtn = document.getElementById("nextBtn");
+
+            if (currentTab === 1) {
+                hintBtn.classList.add("hidden");
+                progressBar.className = "h-full bg-indigo-600 rounded-full transition-all duration-300";
+                nextBtn.className = "sm:col-span-2 py-3.5 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm flex items-center justify-center gap-1 shadow-sm transition-all";
+            } else if (currentTab === 2) {
+                hintBtn.classList.remove("hidden");
+                hintBtn.className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-teal-50 text-teal-700 border border-teal-200 hover:bg-teal-100 transition-colors flex items-center gap-1.5";
+                hintBtnText.textContent = showHint ? "Gợi ý TK mẹ: Bật" : "Gợi ý TK mẹ: Tắt";
+                progressBar.className = "h-full bg-teal-600 rounded-full transition-all duration-300";
+                nextBtn.className = "sm:col-span-2 py-3.5 px-4 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm flex items-center justify-center gap-1 shadow-sm transition-all";
+            } else if (currentTab === 3) {
+                hintBtn.classList.remove("hidden");
+                hintBtn.className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition-colors flex items-center gap-1.5";
+                hintBtnText.textContent = showHint ? "Gợi ý TK: Bật" : "Gợi ý TK: Tắt";
+                progressBar.className = "h-full bg-amber-600 rounded-full transition-all duration-300";
+                nextBtn.className = "sm:col-span-2 py-3.5 px-4 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm flex items-center justify-center gap-1 shadow-sm transition-all";
+            } else {
+                hintBtn.classList.remove("hidden");
+                hintBtn.className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-violet-50 text-violet-800 border border-violet-200 hover:bg-violet-100 transition-colors flex items-center gap-1.5";
+                hintBtnText.textContent = showHint ? "Gợi ý TK: Bật" : "Gợi ý TK: Tắt";
+                progressBar.className = "h-full bg-violet-600 rounded-full transition-all duration-300";
+                nextBtn.className = "sm:col-span-2 py-3.5 px-4 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-sm flex items-center justify-center gap-1 shadow-sm transition-all";
+            }
+        }
+
+        function toggleHintMode() {
+            showHint = !showHint;
+            showStudyView();
+            renderCard();
+        }
+
+        function shuffleDeck() {
+            for (let i = activeCards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [activeCards[i], activeCards[j]] = [activeCards[j], activeCards[i]];
+            }
+            currentIndex = 0;
+            renderCard();
+        }
+
+        function restartDeck() {
+            activeCards = [...fullCards];
+            isReviewOnly = false;
+            currentIndex = 0;
+            showStudyView();
+            renderCard();
+        }
+
+        function startUnmasteredOnly() {
+            const pMap = progressStore[currentTab] || {};
+            const unmastered = fullCards.filter(c => pMap[c.code] !== "mastered");
+            if (unmastered.length === 0) return;
+
+            activeCards = [...unmastered];
+            isReviewOnly = true;
+            currentIndex = 0;
+            showStudyView();
+            renderCard();
+        }
+
+        function goHome() {
+            const firstDeck = DECKS_CONFIG[currentTab][0];
+            selectDeck(firstDeck.id);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function goToNextTab() {
+            const nextTab = currentTab < 4 ? currentTab + 1 : 1;
+            switchTab(nextTab);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // ============================================================================
+        // 7. HIỂN THỊ & LẬT THẺ FLASHCARD CHO TỪNG PHÂN HỆ
+        // ============================================================================
+        function renderCard() {
+            const card = activeCards[currentIndex];
+            if (!card) return;
+
+            const pMap = progressStore[currentTab] || {};
+            isFlipped = false;
+            document.getElementById("flashcardBox").classList.remove("is-flipped");
+
+            // Tiến độ bộ thẻ đang học
+            const total = activeCards.length;
+            document.getElementById("cardIndexDisplay").textContent = currentIndex + 1;
+            document.getElementById("cardTotalDisplay").textContent = total;
+            document.getElementById("deckProgressBar").style.width = `${Math.round(((currentIndex + 1) / total) * 100)}%`;
+
+            const deckMastered = fullCards.filter(c => pMap[c.code] === "mastered").length;
+            const deckReview = fullCards.filter(c => pMap[c.code] === "review").length;
+            document.getElementById("deckMasteredDisplay").textContent = deckMastered;
+            document.getElementById("deckReviewDisplay").textContent = deckReview;
+
+            // Huy hiệu điểm mới & ghi âm
+            const newBadge = document.getElementById("frontNewBadge");
+            if (card.isNew) newBadge.classList.remove("hidden");
+            else newBadge.classList.add("hidden");
+
+            const negBadge = document.getElementById("frontNegativeBadge");
+            if (card.isNegative) negBadge.classList.remove("hidden");
+            else negBadge.classList.add("hidden");
+
+            const statusBadge = document.getElementById("frontStatusBadge");
+            const st = pMap[card.code];
+            if (st === "mastered") {
+                statusBadge.innerHTML = `<span class="text-emerald-600">✓ Đã thuộc</span>`;
+            } else if (st === "review") {
+                statusBadge.innerHTML = `<span class="text-amber-600">↻ Cần ôn lại</span>`;
+            } else {
+                statusBadge.innerHTML = `<span class="text-slate-400">Chưa đánh giá</span>`;
+            }
+
+            // Các phần tử mặt trước & mặt sau
+            const fLevel = document.getElementById("frontLevelBadge");
+            const fCat = document.getElementById("frontCategoryBadge");
+            const fCap = document.getElementById("frontCaption");
+            const fMain = document.getElementById("frontMainText");
+            const fHint = document.getElementById("frontHintPill");
+
+            const bFace = document.getElementById("cardBackFace");
+            const bCode = document.getElementById("backCodePill");
+            const bLevel = document.getElementById("backLevelLabel");
+            const bCat = document.getElementById("backCategoryLabel");
+            const bCap = document.getElementById("backCaption");
+            const bMain = document.getElementById("backMainTitle");
+
+            const bRelBox = document.getElementById("backRelationBox");
+            const bRelLabel = document.getElementById("backRelationLabel");
+            const bRelVal = document.getElementById("backRelationValue");
+            const bNoteBox = document.getElementById("backNoteBox");
+            const bSubsBox = document.getElementById("backSubLevelsBox");
+            const bSubsList = document.getElementById("backSubLevelsList");
+
+            if (card.note) {
+                bNoteBox.innerHTML = `<strong>Lưu ý TT 99/2025/TT-BTC:</strong> ${card.note}`;
+                bNoteBox.classList.remove("hidden");
+            } else {
+                bNoteBox.classList.add("hidden");
+            }
+
+            if (currentTab === 1) {
+                // --- PHẦN 1: TÀI KHOẢN CẤP 1 ---
+                fLevel.textContent = "CẤP 1";
+                fLevel.className = "px-2.5 py-1 rounded-full text-[11px] font-black bg-indigo-600 text-white uppercase tracking-wide";
+                fCat.textContent = card.categoryName;
+                fCat.className = "px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-100";
+                fCap.textContent = "Số hiệu tài khoản cấp 1";
+                fMain.className = "text-5xl sm:text-7xl font-black text-slate-900 tracking-tight leading-tight";
+                fMain.textContent = `TK ${card.code}`;
+
+                const l2Count = card.subs.filter(s => s.level === 2).length;
+                if (l2Count > 0) {
+                    fHint.textContent = `Có mở ${l2Count} tài khoản cấp 2 trực thuộc`;
+                    fHint.className = "px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100";
+                } else {
+                    fHint.textContent = "Tài khoản cấp 1 (Không mở tài khoản cấp 2)";
+                    fHint.className = "px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-500";
+                }
+
+                bFace.className = "card-face card-face-back bg-gradient-to-b from-white to-indigo-50/40 rounded-3xl border-2 border-indigo-200 shadow-xl shadow-indigo-100/50 p-6 sm:p-8 flex flex-col justify-between";
+                bCode.className = "px-3 py-1 rounded-xl text-sm font-black bg-indigo-600 text-white";
+                bCode.textContent = `TK ${card.code}`;
+                bLevel.textContent = "Tài khoản Cấp 1";
+                bCat.textContent = card.categoryName;
+                bCap.className = "text-xs font-bold uppercase tracking-wider text-indigo-600";
+                bCap.textContent = "Tên tài khoản cấp 1 chuẩn Thông tư 99";
+                bMain.className = "text-2xl sm:text-3xl font-black text-slate-900 leading-snug";
+                bMain.textContent = card.name;
+
+                bRelBox.classList.add("hidden");
+                bSubsBox.classList.add("hidden");
+            } else if (currentTab === 2) {
+                // --- PHẦN 2: TÀI KHOẢN CẤP 2 ---
+                fLevel.textContent = "CẤP 2";
+                fLevel.className = "px-2.5 py-1 rounded-full text-[11px] font-black bg-teal-600 text-white uppercase tracking-wide";
+                fCat.textContent = card.categoryName;
+                fCat.className = "px-3 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-700 border border-teal-100";
+                fCap.textContent = "Số hiệu tài khoản cấp 2";
+                fMain.className = "text-5xl sm:text-7xl font-black text-slate-900 tracking-tight leading-tight";
+                fMain.textContent = `TK ${card.code}`;
+
+                if (showHint) {
+                    fHint.textContent = `Gợi ý TK mẹ: TK ${card.parentCode} - ${card.parentName}`;
+                    fHint.className = "px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-teal-50 text-teal-800 border border-teal-200";
+                } else {
+                    fHint.textContent = `Tài khoản cấp 2 thuộc đầu ${card.parentCode.substring(0, 2)}x (Đang ẩn tên TK mẹ)`;
+                    fHint.className = "px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-500";
+                }
+
+                bFace.className = "card-face card-face-back bg-gradient-to-b from-white to-teal-50/40 rounded-3xl border-2 border-teal-200 shadow-xl shadow-teal-100/50 p-6 sm:p-8 flex flex-col justify-between";
+                bCode.className = "px-3 py-1 rounded-xl text-sm font-black bg-teal-600 text-white";
+                bCode.textContent = `TK ${card.code}`;
+                bLevel.textContent = "Tài khoản Cấp 2";
+                bCat.textContent = card.categoryName;
+                bCap.className = "text-xs font-bold uppercase tracking-wider text-teal-600";
+                bCap.textContent = "Tên tài khoản cấp 2 chuẩn Thông tư 99";
+                bMain.className = "text-2xl sm:text-3xl font-black text-slate-900 leading-snug";
+                bMain.textContent = card.name;
+
+                bRelBox.classList.remove("hidden");
+                bRelBox.className = "w-full max-w-xl px-4 py-2.5 rounded-2xl bg-teal-50 border border-teal-200 text-left";
+                bRelLabel.className = "text-[11px] font-extrabold uppercase tracking-wider text-teal-700 block";
+                bRelLabel.textContent = "Thuộc Tài khoản Cấp 1 (TK Mẹ):";
+                bRelVal.className = "text-xs sm:text-sm font-bold text-teal-950 mt-0.5";
+                bRelVal.textContent = `TK ${card.parentCode} - ${card.parentName}`;
+
+                if (card.childSubs && card.childSubs.length > 0) {
+                    bSubsBox.classList.remove("hidden");
+                    bSubsList.innerHTML = card.childSubs.map(sub => {
+                        const pad = sub.level === 4 ? "pl-4" : "";
+                        return `
+                            <li class="flex items-start gap-2 ${pad}">
+                                <span class="px-1.5 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200 font-bold text-xs shrink-0">Cấp ${sub.level}: ${sub.code}</span>
+                                <span class="text-slate-700">${sub.name}</span>
+                            </li>
+                        `;
+                    }).join("");
+                } else {
+                    bSubsBox.classList.add("hidden");
+                }
+            } else if (currentTab === 3) {
+                // --- PHẦN 3: BCTC (MÃ SỐ -> TÊN CHỈ TIÊU) ---
+                fLevel.textContent = `PHẦN ${card.part}`;
+                fLevel.className = "px-2.5 py-1 rounded-full text-[11px] font-black bg-amber-600 text-white uppercase tracking-wide";
+                fCat.textContent = card.groupName;
+                fCat.className = "px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200";
+                fCap.textContent = "Mã số chỉ tiêu BCTC (Mẫu số B 01 - DN)";
+                fMain.className = "text-5xl sm:text-7xl font-black text-slate-900 tracking-tight leading-tight";
+                fMain.textContent = `Mã ${card.code}`;
+
+                if (showHint) {
+                    fHint.textContent = `Gợi ý TK / Công thức: ${card.accounts}`;
+                    fHint.className = "px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-amber-50 text-amber-900 border border-amber-200";
+                } else {
+                    fHint.textContent = `${card.partName} • ${card.groupName}`;
+                    fHint.className = "px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600";
+                }
+
+                bFace.className = "card-face card-face-back bg-gradient-to-b from-white to-amber-50/40 rounded-3xl border-2 border-amber-200 shadow-xl shadow-amber-100/50 p-6 sm:p-8 flex flex-col justify-between";
+                bCode.className = "px-3 py-1 rounded-xl text-sm font-black bg-amber-600 text-white";
+                bCode.textContent = `Mã ${card.code}`;
+                bLevel.textContent = `Phần ${card.part}`;
+                bCat.textContent = card.groupName;
+                bCap.className = "text-xs font-bold uppercase tracking-wider text-amber-700";
+                bCap.textContent = "Tên chỉ tiêu Báo cáo tình hình tài chính";
+                bMain.className = "text-2xl sm:text-3xl font-black text-slate-900 leading-snug";
+                bMain.textContent = card.name;
+
+                bRelBox.classList.remove("hidden");
+                bRelBox.className = "w-full max-w-xl px-4 py-2.5 rounded-2xl bg-amber-50 border border-amber-200 text-left";
+                bRelLabel.className = "text-[11px] font-extrabold uppercase tracking-wider text-amber-700 block";
+                bRelLabel.textContent = "Tài khoản kế toán / Công thức lấy số liệu:";
+                bRelVal.className = "text-xs sm:text-sm font-bold text-amber-950 mt-0.5";
+                bRelVal.textContent = card.accounts;
+
+                bSubsBox.classList.add("hidden");
+            } else {
+                // --- PHẦN 4: BCTC (TÊN CHỈ TIÊU -> MÃ SỐ) ---
+                fLevel.textContent = `PHẦN ${card.part}`;
+                fLevel.className = "px-2.5 py-1 rounded-full text-[11px] font-black bg-violet-600 text-white uppercase tracking-wide";
+                fCat.textContent = card.groupName;
+                fCat.className = "px-3 py-1 rounded-full text-xs font-bold bg-violet-50 text-violet-800 border border-violet-200";
+                fCap.textContent = "Tên chỉ tiêu Báo cáo tình hình tài chính (Mẫu B 01 - DN)";
+
+                const len = card.name.length;
+                if (len > 50) {
+                    fMain.className = "text-xl sm:text-2xl font-black text-slate-900 tracking-snug leading-snug max-w-xl mx-auto px-2";
+                } else if (len > 28) {
+                    fMain.className = "text-2xl sm:text-3xl font-black text-slate-900 tracking-tight leading-snug max-w-xl mx-auto px-2";
+                } else {
+                    fMain.className = "text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight max-w-xl mx-auto px-2";
+                }
+                fMain.textContent = card.name;
+
+                if (showHint) {
+                    fHint.textContent = `Gợi ý TK / Công thức: ${card.accounts}`;
+                    fHint.className = "px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-violet-50 text-violet-900 border border-violet-200";
+                } else {
+                    fHint.textContent = `${card.partName} • ${card.groupName}`;
+                    fHint.className = "px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600";
+                }
+
+                bFace.className = "card-face card-face-back bg-gradient-to-b from-white to-violet-50/40 rounded-3xl border-2 border-violet-200 shadow-xl shadow-violet-100/50 p-6 sm:p-8 flex flex-col justify-between";
+                bCode.className = "px-3 py-1 rounded-xl text-sm font-black bg-violet-600 text-white";
+                bCode.textContent = card.isNegative ? `Mã ${card.code} (*)` : `Mã ${card.code}`;
+                bLevel.textContent = `Phần ${card.part}`;
+                bCat.textContent = card.groupName;
+                bCap.className = "text-xs font-bold uppercase tracking-wider text-violet-700";
+                bCap.textContent = "Mã số chỉ tiêu BCTC chuẩn Thông tư 99/2025/TT-BTC";
+                bMain.className = "text-4xl sm:text-6xl font-black text-violet-700 tracking-tight leading-tight";
+                bMain.textContent = `Mã ${card.code}`;
+
+                bRelBox.classList.remove("hidden");
+                bRelBox.className = "w-full max-w-xl px-4 py-2.5 rounded-2xl bg-violet-50 border border-violet-200 text-left";
+                bRelLabel.className = "text-[11px] font-extrabold uppercase tracking-wider text-violet-700 block";
+                bRelLabel.textContent = "Tài khoản kế toán / Công thức lấy số liệu:";
+                bRelVal.className = "text-xs sm:text-sm font-bold text-violet-950 mt-0.5";
+                bRelVal.textContent = card.accounts;
+
+                bSubsBox.classList.add("hidden");
+            }
+
+            // Trạng thái nút điều hướng Trước / Tiếp
+            document.getElementById("prevBtn").disabled = currentIndex === 0;
+            document.getElementById("nextBtnText").textContent = currentIndex === total - 1 ? "Tổng kết ✓" : "Tiếp →";
+        }
+
+        function flipCard() {
+            isFlipped = !isFlipped;
+            const box = document.getElementById("flashcardBox");
+            if (isFlipped) box.classList.add("is-flipped");
+            else box.classList.remove("is-flipped");
+        }
+
+        function prevCard() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderCard();
+            }
+        }
+
+        function nextCard() {
+            if (currentIndex < activeCards.length - 1) {
+                currentIndex++;
+                renderCard();
+            } else {
+                showCompletionSummary();
+            }
+        }
+
+        function rateCard(status) {
+            const card = activeCards[currentIndex];
+            if (!card) return;
+
+            progressStore[currentTab][card.code] = status;
+            saveTabProgress(currentTab);
+            renderDeckButtons();
+            renderDirectoryTable();
+
+            if (currentIndex < activeCards.length - 1) {
+                currentIndex++;
+                renderCard();
+            } else {
+                showCompletionSummary();
+            }
+        }
+
+        function showCompletionSummary() {
+            const pMap = progressStore[currentTab] || {};
+            const total = fullCards.length;
+            const mastered = fullCards.filter(c => pMap[c.code] === "mastered").length;
+            const unmastered = total - mastered;
+
+            document.getElementById("studyArea").classList.add("hidden");
+            document.getElementById("summaryArea").classList.remove("hidden");
+
+            document.getElementById("summaryDeckTitle").textContent = currentDeckLabel;
+            document.getElementById("sumTotal").textContent = total;
+            document.getElementById("sumMastered").textContent = mastered;
+            document.getElementById("sumUnmastered").textContent = unmastered;
+
+            const retryBtn = document.getElementById("btnRetryUnmastered");
+            if (unmastered > 0) {
+                retryBtn.classList.remove("hidden");
+                document.getElementById("btnRetryCount").textContent = unmastered;
+            } else {
+                retryBtn.classList.add("hidden");
+            }
+
+            const nextSecBtn = document.getElementById("btnNextSection");
+            const nextNames = {
+                1: "Chuyển sang Phần 2: TK Cấp 2 (101) →",
+                2: "Chuyển sang Phần 3: BCTC (Mã → Tên) →",
+                3: "Chuyển sang Phần 4: BCTC (Tên → Mã) →",
+                4: "Quay lại Phần 1: TK Cấp 1 (71) →"
+            };
+            nextSecBtn.textContent = nextNames[currentTab];
+        }
+
+        function resetCurrentTabProgress() {
+            progressStore[currentTab] = {};
+            saveTabProgress(currentTab);
+            renderDeckButtons();
+            renderCard();
+            renderDirectoryTable();
+        }
+
+        // ============================================================================
+        // 8. BẢNG TRA CỨU & TÌM KIẾM NHANH BÊN DƯỚI KHU VỰC HỌC
+        // ============================================================================
+        function setDirectoryStatusFilter(filter) {
+            dirStatusFilter = filter;
+            updateDirFilterButtons();
+            renderDirectoryTable();
+        }
+
+        function updateDirFilterButtons() {
+            const map = {
+                all: "dirFilterAll",
+                unmastered: "dirFilterUnmastered",
+                mastered: "dirFilterMastered"
+            };
+            Object.entries(map).forEach(([key, id]) => {
+                const el = document.getElementById(id);
+                if (key === dirStatusFilter) {
+                    el.className = "px-2.5 py-1 rounded-lg bg-white text-slate-900 shadow-sm";
+                } else {
+                    el.className = "px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900";
+                }
+            });
+        }
+
+        function clearDirectorySearch() {
+            document.getElementById("directorySearchInput").value = "";
+            document.getElementById("clearSearchBtn").classList.add("hidden");
+            renderDirectoryTable();
+        }
+
+        function renderDirectoryTable() {
+            const searchInput = document.getElementById("directorySearchInput");
+            const keyword = searchInput.value.trim().toLowerCase();
+            const clearBtn = document.getElementById("clearSearchBtn");
+            if (keyword.length > 0) clearBtn.classList.remove("hidden");
+            else clearBtn.classList.add("hidden");
+
+            const thead = document.getElementById("directoryTableHead");
+            const tbody = document.getElementById("directoryTableBody");
+            const pMap = progressStore[currentTab] || {};
+
+            if (currentTab === 1) {
+                thead.innerHTML = `
+                    <tr>
+                        <th class="py-3 px-4 w-24">Mã TK</th>
+                        <th class="py-3 px-4">Tên Tài Khoản Cấp 1</th>
+                        <th class="py-3 px-4 hidden md:table-cell">Loại Tài Khoản</th>
+                        <th class="py-3 px-4 w-28 text-center">Trạng thái</th>
+                    </tr>
+                `;
+            } else if (currentTab === 2) {
+                thead.innerHTML = `
+                    <tr>
+                        <th class="py-3 px-4 w-24">Mã Cấp 2</th>
+                        <th class="py-3 px-4">Tên Tài Khoản Cấp 2</th>
+                        <th class="py-3 px-4 hidden md:table-cell">Thuộc TK Cấp 1 (Mẹ)</th>
+                        <th class="py-3 px-4 w-28 text-center">Trạng thái</th>
+                    </tr>
+                `;
+            } else {
+                thead.innerHTML = `
+                    <tr>
+                        <th class="py-3 px-4 w-24">Mã số</th>
+                        <th class="py-3 px-4">Tên Chỉ Tiêu Báo Cáo Tình Hình Tài Chính</th>
+                        <th class="py-3 px-4 hidden md:table-cell">Tài Khoản / Công Thức</th>
+                        <th class="py-3 px-4 w-28 text-center">Trạng thái</th>
+                    </tr>
+                `;
+            }
+
+            // Lọc trên bộ thẻ đang chọn (hoặc toàn bộ dữ liệu của Tab nếu đang tìm kiếm)
+            const baseList = keyword.length > 0 ? getTabSourceData(currentTab) : fullCards;
+
+            const filtered = baseList.filter(item => {
+                const st = pMap[item.code];
+                if (dirStatusFilter === "mastered" && st !== "mastered") return false;
+                if (dirStatusFilter === "unmastered" && st === "mastered") return false;
+
+                if (!keyword) return true;
+                const matchBase = item.code.toLowerCase().includes(keyword) || item.name.toLowerCase().includes(keyword);
+                if (currentTab === 2) {
+                    return matchBase || item.parentCode.toLowerCase().includes(keyword) || item.parentName.toLowerCase().includes(keyword);
+                }
+                if (currentTab === 3 || currentTab === 4) {
+                    return matchBase || item.accounts.toLowerCase().includes(keyword) || item.groupName.toLowerCase().includes(keyword);
+                }
+                return matchBase;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="py-10 text-center text-slate-400 font-medium">
+                            Không tìm thấy khoản mục phù hợp.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            const codeBadgeColors = {
+                1: "bg-indigo-50 text-indigo-700 border-indigo-200",
+                2: "bg-teal-50 text-teal-700 border-teal-200",
+                3: "bg-amber-50 text-amber-800 border-amber-200",
+                4: "bg-violet-50 text-violet-800 border-violet-200"
+            };
+
+            tbody.innerHTML = filtered.map(item => {
+                const st = pMap[item.code];
+                const statusPill = st === "mastered"
+                    ? `<span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Đã thuộc</span>`
+                    : st === "review"
+                        ? `<span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">Cần ôn</span>`
+                        : `<span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-500">Chưa học</span>`;
+
+                const newTag = item.isNew ? `<span class="ml-1.5 px-1.5 py-0.2 rounded text-[10px] font-bold bg-rose-100 text-rose-700">Mới TT99</span>` : "";
+
+                let col3 = "";
+                if (currentTab === 1) col3 = `<span class="text-xs text-slate-500">${item.categoryName}</span>`;
+                else if (currentTab === 2) col3 = `<span class="text-xs font-semibold text-teal-700">TK ${item.parentCode} - ${item.parentName}</span>`;
+                else col3 = `<span class="text-xs text-slate-600">${item.accounts}</span>`;
+
+                return `
+                    <tr onclick="jumpToCard('${item.code}')" class="hover:bg-slate-50 cursor-pointer transition-colors">
+                        <td class="py-3 px-4 font-extrabold">
+                            <span class="px-2 py-0.5 rounded-lg border text-xs ${codeBadgeColors[currentTab]}">${item.code}</span>
+                        </td>
+                        <td class="py-3 px-4 font-semibold text-slate-900">
+                            ${item.name}${newTag}
+                        </td>
+                        <td class="py-3 px-4 hidden md:table-cell">${col3}</td>
+                        <td class="py-3 px-4 text-center">${statusPill}</td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        function jumpToCard(code) {
+            const idxInActive = activeCards.findIndex(c => c.code === code);
+            if (idxInActive !== -1) {
+                currentIndex = idxInActive;
+                showStudyView();
+                renderCard();
+            } else {
+                // Nếu đang lọc ở bộ thẻ khác, chuyển về bộ tổng hợp của Tab hiện tại và mở đúng thẻ đó
+                const allDeck = DECKS_CONFIG[currentTab][0];
+                selectDeck(allDeck.id, code);
+            }
+            document.getElementById("studyArea").scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        // ============================================================================
+        // 9. PHÍM TẮT BÀN PHÍM
+        // ============================================================================
+        document.addEventListener("keydown", (e) => {
+            if (document.activeElement && (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA")) {
+                return;
+            }
+            if (document.getElementById("studyArea").classList.contains("hidden")) {
+                return;
+            }
+
+            if (e.code === "Space" || e.code === "Enter") {
+                e.preventDefault();
+                flipCard();
+            } else if (e.code === "ArrowRight") {
+                e.preventDefault();
+                nextCard();
+            } else if (e.code === "ArrowLeft") {
+                e.preventDefault();
+                prevCard();
+            } else if (e.key === "1") {
+                e.preventDefault();
+                rateCard("mastered");
+            } else if (e.key === "2") {
+                e.preventDefault();
+                rateCard("review");
+            }
+        });
+
+        // Khởi chạy ứng dụng khi tải trang xong
+        window.addEventListener("DOMContentLoaded", () => {
+            loadAllProgress();
+            switchTab(1);
+        });
+    </script>
+</body>
+</html>
